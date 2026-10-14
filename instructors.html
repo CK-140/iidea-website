@@ -1,0 +1,913 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Instructors | AAA Industry Veterans at iIDEA, Indore</title>
+    <meta name="description" content="Meet iIDEA's faculty: industry professionals in game design, UI technical art, UX, production and interactive media.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://iidea.co.in/instructors.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Our Instructors | AAA Veterans at iIDEA">
+    <meta property="og:description" content="Industry professionals in game design, UI technical art, UX and production, now teaching at iIDEA, Indore.">
+    <meta property="og:image" content="https://iidea.co.in/assets/images/iidea_main_banner.jpeg">
+    <meta property="og:url" content="https://iidea.co.in/instructors.html">
+    <meta property="og:site_name" content="iIDEA">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Our Instructors | AAA Veterans at iIDEA">
+    <meta name="twitter:description" content="Industry professionals in game design, UI technical art, UX and production, now teaching at iIDEA.">
+    <meta name="twitter:image" content="https://iidea.co.in/assets/images/iidea_main_banner.jpeg">
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Icons & Theme -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="apple-touch-icon" href="assets/images/idea_logo_black_svg_1.svg">
+    <meta name="theme-color" content="#4361ee">
+    <meta name="msapplication-TileColor" content="#4361ee">
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "iIDEA Instructors",
+      "url": "https://iidea.co.in/instructors.html",
+      "description": "Meet iIDEA's faculty of industry professionals in game design, UI technical art, UX and production.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Faculty Members",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "William Gauthier", "description": "Game Designer at Gameloft"},
+          {"@type": "ListItem", "position": 2, "name": "Arnav Sanghavi", "description": "Technical Designer and Programmer at The Coalition, Gears of War series"},
+          {"@type": "ListItem", "position": 3, "name": "Maahi Likhari", "description": "Senior Technical Artist at 2K (Hogwarts Legacy, Halo Infinite, Skate)"},
+          {"@type": "ListItem", "position": 4, "name": "Alexandre Ultré", "description": "Founder, Designer and Producer at Nereus Games"},
+          {"@type": "ListItem", "position": 5, "name": "Seigris Park", "description": "UI and Concept Artist at 2K (Star Wars Zero Company)"}
+        ]
+      }
+    }
+    </script>
+</head>
+
+<body class="game-mode" data-barba="wrapper">
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <my-header></my-header>
+
+    <main id="main-content" data-barba="container" data-barba-namespace="instructors">
+
+        <!-- ── HERO — AAA Instructor Command Interface ──────────── -->
+        <section class="instr-hero-section" id="instr-hero">
+
+            <!-- Procedural canvas: grid · nodes · particles · radar -->
+            <canvas class="instr-hero-canvas" id="instr-hero-canvas" aria-hidden="true">Your browser does not support canvas.</canvas>
+
+            <!-- Vertical light beams behind silhouette -->
+            <div class="instr-beams" aria-hidden="true">
+                <div class="instr-beam"></div>
+                <div class="instr-beam"></div>
+                <div class="instr-beam"></div>
+            </div>
+
+            <!-- Holographic Cybernetic Core (Spinning HUD Globe) -->
+            <div class="instr-sil-layer" aria-hidden="true">
+                <svg class="instr-sil-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
+                    <defs>
+                        <linearGradient id="cyberGlow1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00FFCC"/>
+                            <stop offset="50%" stop-color="#4361ee"/>
+                            <stop offset="100%" stop-color="#a855f7"/>
+                        </linearGradient>
+                        <linearGradient id="cyberGlow2" x1="1" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#00FFCC"/>
+                        </linearGradient>
+                        <filter id="cyberGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <style>
+                            @keyframes spinCW {
+                                from { transform: rotate(0deg); }
+                                to { transform: rotate(360deg); }
+                            }
+                            @keyframes spinCCW {
+                                from { transform: rotate(360deg); }
+                                to { transform: rotate(0deg); }
+                            }
+                            @keyframes pulseHUD {
+                                0%, 100% { opacity: 0.35; }
+                                50% { opacity: 0.9; }
+                            }
+                            .spin-cw {
+                                transform-origin: 250px 250px;
+                                animation: spinCW 25s linear infinite;
+                            }
+                            .spin-ccw {
+                                transform-origin: 250px 250px;
+                                animation: spinCCW 18s linear infinite;
+                            }
+                            .pulse-hud {
+                                animation: pulseHUD 4s ease-in-out infinite;
+                            }
+                        </style>
+                    </defs>
+
+                    <!-- Outer Tech Ring with Ticks -->
+                    <circle cx="250" cy="250" r="220" stroke="url(#cyberGlow1)" stroke-width="1.5" stroke-dasharray="10 35" class="spin-cw" opacity="0.6"/>
+                    
+                    <!-- Medium Tech Ring with Degree Ticks -->
+                    <circle cx="250" cy="250" r="180" stroke="url(#cyberGlow2)" stroke-width="2" stroke-dasharray="180 50 20 40" class="spin-ccw" filter="url(#cyberGlowFilter)"/>
+                    
+                    <!-- Floating HUD Nodes & Plexus -->
+                    <g class="pulse-hud">
+                        <line x1="250" y1="70" x2="180" y2="180" stroke="#4361ee" stroke-width="0.8" opacity="0.22"/>
+                        <line x1="250" y1="70" x2="320" y2="180" stroke="#4361ee" stroke-width="0.8" opacity="0.22"/>
+                        <line x1="180" y1="180" x2="150" y2="250" stroke="#4361ee" stroke-width="0.8" opacity="0.22"/>
+                        <line x1="320" y1="180" x2="350" y2="250" stroke="#4361ee" stroke-width="0.8" opacity="0.22"/>
+                        <line x1="150" y1="250" x2="250" y2="350" stroke="#4361ee" stroke-width="0.8" opacity="0.22"/>
+                        <line x1="350" y1="250" x2="250" y2="350" stroke="#4361ee" stroke-width="0.8" opacity="0.22"/>
+                        <line x1="250" y1="350" x2="250" y2="430" stroke="#4361ee" stroke-width="0.8" opacity="0.22"/>
+                        
+                        <circle cx="250" cy="70" r="4" fill="#00FFCC" filter="url(#cyberGlowFilter)"/>
+                        <circle cx="180" cy="180" r="3.5" fill="#4361ee"/>
+                        <circle cx="320" cy="180" r="3.5" fill="#4361ee"/>
+                        <circle cx="150" cy="250" r="5" fill="#a855f7" filter="url(#cyberGlowFilter)"/>
+                        <circle cx="350" cy="250" r="5" fill="#a855f7" filter="url(#cyberGlowFilter)"/>
+                        <circle cx="250" cy="350" r="4" fill="#00FFCC"/>
+                        <circle cx="250" cy="430" r="5" fill="#4361ee" filter="url(#cyberGlowFilter)"/>
+                    </g>
+                    
+                    <!-- Isometric Grid Rings. The dashed r=100 ring and the
+                         center target crosshair were removed 2026-06-12 —
+                         three shapes stacked on the controller read as
+                         clutter; the controller is the centerpiece. -->
+                    <g class="spin-cw">
+                        <ellipse cx="250" cy="250" rx="130" ry="50" stroke="url(#cyberGlow1)" stroke-width="1.2" opacity="0.5"/>
+                        <ellipse cx="250" cy="250" rx="50" ry="130" stroke="url(#cyberGlow1)" stroke-width="1.2" opacity="0.5"/>
+                    </g>
+
+                    <!-- Isometric glowing game controller wireframe in center -->
+                    <g class="pulse-hud" filter="url(#cyberGlowFilter)" style="transform-origin: 250px 250px; transform: scale(1.15);">
+                        <path d="M 205,232 C 220,225 280,225 295,232 C 305,237 308,265 290,285 C 285,290 270,270 250,270 C 230,270 215,290 210,285 C 192,265 195,237 205,232 Z" fill="none" stroke="url(#cyberGlow1)" stroke-width="2"/>
+                        <!-- D-Pad -->
+                        <path d="M 215,245 H 225 V 235 H 231 V 245 H 241 V 251 H 231 V 261 H 225 V 251 H 215 Z" fill="none" stroke="url(#cyberGlow2)" stroke-width="1.2"/>
+                        <!-- Action Buttons -->
+                        <circle cx="270" cy="242" r="3.5" stroke="url(#cyberGlow2)" stroke-width="1.2" fill="none"/>
+                        <circle cx="282" cy="248" r="3.5" stroke="url(#cyberGlow2)" stroke-width="1.2" fill="none"/>
+                        <circle cx="270" cy="254" r="3.5" stroke="url(#cyberGlow2)" stroke-width="1.2" fill="none"/>
+                        <circle cx="258" cy="248" r="3.5" stroke="url(#cyberGlow2)" stroke-width="1.2" fill="none"/>
+                        <!-- Joysticks -->
+                        <circle cx="238" cy="265" r="9" stroke="url(#cyberGlow1)" stroke-width="0.8" fill="none"/>
+                        <circle cx="262" cy="265" r="9" stroke="url(#cyberGlow1)" stroke-width="0.8" fill="none"/>
+                        <circle cx="238" cy="265" r="2" fill="#4361ee"/>
+                        <circle cx="262" cy="265" r="2" fill="#4361ee"/>
+                    </g>
+                </svg>
+
+                <!-- Skill labels — satellite readouts pinned to the globe's
+                     plexus nodes (GSAP reveals them in Phase 3). They live
+                     INSIDE the square sil-layer so % offsets map 1:1 onto
+                     the 500-unit viewBox and can never drift onto the
+                     controller artwork at other viewport widths. -->
+                <div class="instr-skills-cluster" aria-hidden="true">
+                    <span class="instr-skill-chip">GAME DESIGN</span>
+                    <span class="instr-skill-chip">TECH ART</span>
+                    <span class="instr-skill-chip">TECH DESIGN</span>
+                    <span class="instr-skill-chip">UI / CONCEPT</span>
+                    <span class="instr-skill-chip">PRODUCTION</span>
+                </div>
+            </div>
+
+            <!-- HUD Overlays -->
+            <div class="instr-hud" aria-hidden="true">
+                <div class="hud-tl">
+                    <span class="hud-label">◈ AAA INSTRUCTOR PROTOCOL</span>
+                    <span class="hud-status"><span class="hud-blink">●</span> SYSTEM READY</span>
+                    <span class="hud-sub">INSTITUTE IIDEA // PIPELINE v4.2</span>
+                </div>
+                <div class="hud-tr">
+                    <span class="hud-coord">28°36'50"N · 77°12'32"E</span>
+                    <span class="hud-version">BUILD 2026.02.24 // STABLE</span>
+                </div>
+                <div class="hud-bl">
+                    <div class="hud-bar-wrap">
+                        <span class="hud-bar-label">TALENT PIPELINE</span>
+                        <div class="hud-bar-track"><div class="hud-bar-fill" style="width:87%"></div></div>
+                    </div>
+                    <div class="hud-bar-wrap">
+                        <span class="hud-bar-label">PLACEMENT RATE</span>
+                        <div class="hud-bar-track"><div class="hud-bar-fill" style="width:95%"></div></div>
+                    </div>
+                </div>
+                <div class="hud-br">
+                    <div class="hud-bar-wrap hud-bar-wrap--right">
+                        <span class="hud-bar-label">SYSTEM INTEGRITY</span>
+                        <div class="hud-bar-track"><div class="hud-bar-fill" style="width:100%"></div></div>
+                    </div>
+                    <div class="hud-bar-wrap hud-bar-wrap--right">
+                        <span class="hud-bar-label">DEPLOYMENT READY</span>
+                        <div class="hud-bar-track"><div class="hud-bar-fill" style="width:100%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HUD corner brackets -->
+            <div class="instr-corner instr-corner-tl" aria-hidden="true"></div>
+            <div class="instr-corner instr-corner-tr" aria-hidden="true"></div>
+            <div class="instr-corner instr-corner-bl" aria-hidden="true"></div>
+            <div class="instr-corner instr-corner-br" aria-hidden="true"></div>
+
+            <!-- Main Text Content -->
+            <div class="instr-hero-content">
+                <span class="instr-hero-tag">// INSTRUCTOR COMMAND INTERFACE</span>
+                <h1 class="instr-hero-title">
+                    MEET THE<br>
+                    <span class="accent-text">INSTRUCTORS</span>
+                </h1>
+                <p class="instr-hero-sub">
+                    Industry veterans who've shipped AAA titles,<br>
+                    now shaping the next generation.
+                </p>
+                <a href="#instr-stack" class="instr-hero-cta btn btn-outline">
+                    <span>EXPLORE PROGRAMS</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Scroll hint -->
+            <div class="instr-hero-scroll-hint" aria-hidden="true">
+                <div class="instr-scroll-line"></div>
+                <span>↓ SCROLL TO ENTER INSTRUCTOR DATABASE</span>
+            </div>
+
+        </section>
+
+        <!-- ── GRADIENT BRIDGE: dark hero → light database ──────── -->
+        <div class="instr-hero-bridge" aria-hidden="true"></div>
+
+        <!-- ── NAMES STACK SECTION ───────────────────────────────── -->
+        <section class="instr-stack-section" id="instr-stack" aria-labelledby="instr-faculty-heading">
+
+            <h2 class="visually-hidden" id="instr-faculty-heading">Faculty Members</h2>
+
+            <!-- Database header -->
+            <div class="instr-db-header" aria-hidden="true">
+                <div class="instr-db-header-inner">
+                    <span class="instr-db-tag">◈ INSTRUCTOR DATABASE</span>
+                    <span class="instr-db-title">Industry Professionals</span>
+                    <span class="instr-db-meta">05 PROFILES · 03 PENDING · iIDEA PIPELINE v4.2</span>
+                </div>
+                <div class="instr-db-line"></div>
+            </div>
+
+            <!-- Parallax 3D background shapes (mouse-driven, desktop only) -->
+            <div class="instr-bg-shapes" aria-hidden="true">
+                <svg class="bg-shape" data-depth="0.2" viewBox="0 0 60 60" fill="none">
+                    <polygon points="30,2 58,30 30,58 2,30" stroke="rgba(67,97,238,0.07)" stroke-width="1" fill="none"/>
+                </svg>
+                <svg class="bg-shape" data-depth="0.4" viewBox="0 0 60 60" fill="none">
+                    <polygon points="30,2 54,16 54,44 30,58 6,44 6,16" stroke="rgba(114,9,183,0.06)" stroke-width="1" fill="none"/>
+                </svg>
+                <svg class="bg-shape" data-depth="0.65" viewBox="0 0 60 60" fill="none">
+                    <polygon points="30,3 57,54 3,54" stroke="rgba(67,97,238,0.08)" stroke-width="1" fill="none"/>
+                </svg>
+                <svg class="bg-shape" data-depth="0.9" viewBox="0 0 40 40" fill="none">
+                    <polygon points="20,1 39,20 20,39 1,20" stroke="rgba(114,9,183,0.09)" stroke-width="1" fill="none"/>
+                </svg>
+                <svg class="bg-shape" data-depth="0.3" viewBox="0 0 80 80" fill="none">
+                    <polygon points="40,3 72,21 72,59 40,77 8,59 8,21" stroke="rgba(67,97,238,0.05)" stroke-width="1.5" fill="none"/>
+                </svg>
+                <svg class="bg-shape" data-depth="0.7" viewBox="0 0 50 50" fill="none">
+                    <polygon points="25,2 48,46 2,46" stroke="rgba(114,9,183,0.07)" stroke-width="1" fill="none"/>
+                </svg>
+                <svg class="bg-shape" data-depth="0.5" viewBox="0 0 70 70" fill="none">
+                    <polygon points="35,2 68,35 35,68 2,35" stroke="rgba(67,97,238,0.06)" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+
+            <!-- ── GROUP 1: FULL-TIME INSTRUCTORS (top row of 4×2 grid) ── -->
+            <div class="instr-group-header">
+                <span class="instr-group-tag">◈ CORE FACULTY</span>
+                <h3 class="instr-group-title">Full-Time Instructors</h3>
+                <span class="instr-group-line" aria-hidden="true"></span>
+            </div>
+
+            <ul class="instr-names-list" role="list">
+
+                <!-- ── FT 1: William Gauthier ── -->
+                <li class="instr-name-item" data-member="william-gauthier">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap instr-thumb-wrap--photo">
+                            <img class="instr-tbd-img instr-photo-img" src="assets/images/instructors/william-gauthier-card.webp" alt="William Gauthier, Game Designer at Gameloft" width="1200" height="900" loading="lazy" decoding="async">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ ACTIVE_VETERAN // SECURE</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: WILLIAM_GAUTHIER.DOSSIER</span>
+                                </div>
+                            </div>
+
+                            <div class="instr-character-wrap">
+                                <svg class="instr-character" viewBox="0 0 80 180" fill="none"
+                                     stroke="#00ffcc" stroke-width="1.3"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <g class="char-default">
+                                        <circle cx="40" cy="26" r="14"/>
+                                        <line x1="40" y1="40" x2="40" y2="98"/>
+                                        <line x1="40" y1="54" x2="18" y2="74"/>
+                                        <line x1="40" y1="54" x2="62" y2="74"/>
+                                        <rect x="10" y="72" width="16" height="11" rx="4"/>
+                                        <rect x="54" y="72" width="16" height="11" rx="4"/>
+                                        <line x1="26" y1="78" x2="54" y2="78"/>
+                                        <line x1="40" y1="98" x2="26" y2="148"/>
+                                        <line x1="40" y1="98" x2="54" y2="148"/>
+                                        <line x1="26" y1="148" x2="16" y2="156"/>
+                                        <line x1="54" y1="148" x2="64" y2="156"/>
+                                    </g>
+                                    <g class="char-hover-item" opacity="0">
+                                        <path d="M 24,8 C 30,4 50,4 56,8 C 61,11 62,26 54,36 C 51,39 46,29 40,29 C 34,29 29,39 26,36 C 18,26 19,11 24,8 Z" stroke="#00ffcc" stroke-width="1.5"/>
+                                        <path d="M 29,15 H 33 V 11 H 36 V 15 H 40 V 18 H 36 V 22 H 33 V 18 H 29 Z" stroke="#a855f7" stroke-width="1.2"/>
+                                        <circle cx="48" cy="14" r="2" fill="#00ffcc" stroke="#00ffcc"/>
+                                        <circle cx="52" cy="18" r="2" fill="#a855f7" stroke="#a855f7"/>
+                                    </g>
+                                </svg>
+                                <div class="instr-hover-label">GAME DESIGN</div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">GAME DESIGN</span>
+                            <button class="instr-name-btn" data-open="william-gauthier">William Gauthier</button>
+                            <div class="instr-card-stats">
+                                <span class="instr-stat-loc">
+                                    <svg class="instr-loc-pin" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    VIETNAM
+                                </span>
+                                <span>◈ GAMELOFT</span>
+                            </div>
+                            <div class="instr-card-ip">▸ KETCHAPP · NANO TRIBE · GAMELOFT TITLES</div>
+                            <div class="instr-card-cta">
+                                <span>DECRYPT DOSSIER</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+
+                <!-- ── FT 2: Arnav Sanghavi (photo pending — placeholder active) ── -->
+                <li class="instr-name-item" data-member="arnav-sanghavi">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap instr-thumb-wrap--photo">
+                            <img class="instr-tbd-img instr-photo-img" src="assets/images/instructors/arnav-sanghavi-card.webp" alt="Arnav Sanghavi, Technical Designer and Programmer at The Coalition (Gears of War series)" width="1200" height="900" loading="lazy" decoding="async">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ ACTIVE_VETERAN // SECURE</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: ARNAV_SANGHAVI.DOSSIER</span>
+                                </div>
+                            </div>
+
+                            <div class="instr-character-wrap">
+                                <svg class="instr-character" viewBox="0 0 80 180" fill="none"
+                                     stroke="#00ffcc" stroke-width="1.3"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <g class="char-default">
+                                        <circle cx="40" cy="26" r="14"/>
+                                        <line x1="40" y1="40" x2="40" y2="98"/>
+                                        <line x1="40" y1="55" x2="64" y2="70"/>
+                                        <line x1="40" y1="55" x2="16" y2="70"/>
+                                        <rect x="8" y="64" width="18" height="12" rx="3"/>
+                                        <rect x="54" y="64" width="18" height="12" rx="3"/>
+                                        <line x1="40" y1="98" x2="28" y2="148"/>
+                                        <line x1="40" y1="98" x2="52" y2="148"/>
+                                        <line x1="28" y1="148" x2="18" y2="156"/>
+                                        <line x1="52" y1="148" x2="62" y2="156"/>
+                                    </g>
+                                    <g class="char-hover-item" opacity="0">
+                                        <polyline points="30,8 22,16 30,24" stroke="#00ffcc" stroke-width="1.6"/>
+                                        <polyline points="50,8 58,16 50,24" stroke="#00ffcc" stroke-width="1.6"/>
+                                        <line x1="44" y1="6" x2="36" y2="26" stroke="#a855f7" stroke-width="1.4"/>
+                                    </g>
+                                </svg>
+                                <div class="instr-hover-label">TECH DESIGN</div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">TECHNICAL DESIGN</span>
+                            <button class="instr-name-btn" data-open="arnav-sanghavi">Arnav Sanghavi</button>
+                            <div class="instr-card-stats">
+                                <span class="instr-stat-loc">
+                                    <svg class="instr-loc-pin" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    CANADA
+                                </span>
+                                <span>◈ COALITION STUDIOS</span>
+                            </div>
+                            <div class="instr-card-ip">▸ GEARS OF WAR SERIES</div>
+                            <div class="instr-card-cta">
+                                <span>DECRYPT DOSSIER</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+
+                <!-- ── FT 3: TBD ── -->
+                <li class="instr-name-item instr-name-item--tbd">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ CLASSIFIED // PENDING</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: FULLTIME_03.DOSSIER</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">FULL-TIME FACULTY</span>
+                            <span class="instr-name-btn instr-name-btn--tbd">To Be Announced</span>
+                            <div class="instr-card-stats">
+                                <span>◈ RECRUITING</span>
+                                <span>◈ AAA VETERAN</span>
+                            </div>
+                            <div class="instr-card-cta instr-card-cta--tbd">
+                                <span>DOSSIER LOCKED</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+
+                <!-- ── FT 4: TBD ── -->
+                <li class="instr-name-item instr-name-item--tbd">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ CLASSIFIED // PENDING</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: FULLTIME_04.DOSSIER</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">FULL-TIME FACULTY</span>
+                            <span class="instr-name-btn instr-name-btn--tbd">To Be Announced</span>
+                            <div class="instr-card-stats">
+                                <span>◈ RECRUITING</span>
+                                <span>◈ AAA VETERAN</span>
+                            </div>
+                            <div class="instr-card-cta instr-card-cta--tbd">
+                                <span>DOSSIER LOCKED</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+            </ul>
+
+            <!-- ── GROUP 2: MASTERCLASS INSTRUCTORS (bottom row of 4×2 grid) ── -->
+            <div class="instr-group-header">
+                <span class="instr-group-tag">◈ SPECIALIST WING</span>
+                <h3 class="instr-group-title">Masterclass Instructors</h3>
+                <span class="instr-group-line" aria-hidden="true"></span>
+            </div>
+
+            <ul class="instr-names-list" role="list">
+
+                <!-- ── MC 1: Maahi Likhari ── -->
+                <li class="instr-name-item" data-member="maahi-likhari">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap instr-thumb-wrap--photo">
+                            <img class="instr-tbd-img instr-photo-img" src="assets/images/instructors/maahi-likhari-card.webp" alt="Maahi Likhari, Senior Technical Artist at 2K (Hogwarts Legacy, Halo Infinite, Skate)" width="1200" height="900" loading="lazy" decoding="async">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ ACTIVE_VETERAN // SECURE</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: MAAHI_LIKHARI.DOSSIER</span>
+                                </div>
+                            </div>
+
+                            <div class="instr-character-wrap">
+                                <svg class="instr-character" viewBox="0 0 80 180" fill="none"
+                                     stroke="#00ffcc" stroke-width="1.3"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <g class="char-default">
+                                        <circle cx="40" cy="26" r="14"/>
+                                        <path d="M26,19 Q40,7 54,19" stroke-width="1.8"/>
+                                        <line x1="40" y1="40" x2="40" y2="98"/>
+                                        <line x1="40" y1="55" x2="66" y2="36"/>
+                                        <line x1="66" y1="36" x2="73" y2="22"/>
+                                        <circle cx="73" cy="21" r="2.5" fill="#a855f7" stroke="#a855f7"/>
+                                        <line x1="40" y1="55" x2="18" y2="72"/>
+                                        <rect x="8" y="68" width="20" height="14" rx="3"/>
+                                        <line x1="40" y1="98" x2="28" y2="148"/>
+                                        <line x1="40" y1="98" x2="52" y2="148"/>
+                                        <line x1="28" y1="148" x2="18" y2="156"/>
+                                        <line x1="52" y1="148" x2="62" y2="156"/>
+                                    </g>
+                                    <g class="char-hover-item" opacity="0">
+                                        <polygon points="40,2 58,13 58,33 40,44 22,33 22,13" stroke="#a855f7" stroke-width="1.5"/>
+                                        <line x1="40" y1="2"  x2="40" y2="44" stroke="rgba(168,85,247,0.5)"/>
+                                        <line x1="22" y1="13" x2="58" y2="33" stroke="rgba(168,85,247,0.5)"/>
+                                        <line x1="58" y1="13" x2="22" y2="33" stroke="rgba(168,85,247,0.5)"/>
+                                    </g>
+                                </svg>
+                                <div class="instr-hover-label">TECH ART</div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">TECHNICAL ART</span>
+                            <button class="instr-name-btn" data-open="maahi-likhari">Maahi Likhari</button>
+                            <div class="instr-card-stats">
+                                <span class="instr-stat-loc">
+                                    <svg class="instr-loc-pin" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    CANADA
+                                </span>
+                                <span>◈ 2K INTERACTIVE</span>
+                            </div>
+                            <div class="instr-card-ip">▸ HOGWARTS LEGACY · HALO INFINITE · SKATE</div>
+                            <div class="instr-card-cta">
+                                <span>DECRYPT DOSSIER</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+
+                <!-- ── MC 2: Alexandre Ultré ── -->
+                <li class="instr-name-item" data-member="alexandre-ultre">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap instr-thumb-wrap--photo">
+                            <img class="instr-tbd-img instr-photo-img" src="assets/images/instructors/alexandre-ultre-card.webp" alt="Alexandre Ultré, Founder, Designer and Producer at Nereus Games" width="1200" height="900" loading="lazy" decoding="async">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ ACTIVE_VETERAN // SECURE</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: ALEXANDRE_ULTRE.DOSSIER</span>
+                                </div>
+                            </div>
+
+                            <div class="instr-character-wrap">
+                                <svg class="instr-character" viewBox="0 0 80 180" fill="none"
+                                     stroke="#00ffcc" stroke-width="1.3"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <g class="char-default">
+                                        <circle cx="40" cy="26" r="14"/>
+                                        <line x1="40" y1="40" x2="40" y2="98"/>
+                                        <line x1="40" y1="54" x2="16" y2="76"/>
+                                        <line x1="40" y1="54" x2="64" y2="76"/>
+                                        <rect x="9"  y="74" width="18" height="12" rx="4"/>
+                                        <rect x="53" y="74" width="18" height="12" rx="4"/>
+                                        <line x1="27" y1="80" x2="53" y2="80"/>
+                                        <line x1="14" y1="78" x2="22" y2="78"/>
+                                        <line x1="18" y1="75" x2="18" y2="83"/>
+                                        <circle cx="61" cy="78" r="2" fill="#00ffcc" stroke="#00ffcc"/>
+                                        <circle cx="65" cy="81" r="2" fill="#a855f7" stroke="#a855f7"/>
+                                        <line x1="40" y1="98" x2="26" y2="148"/>
+                                        <line x1="40" y1="98" x2="54" y2="148"/>
+                                        <line x1="26" y1="148" x2="16" y2="156"/>
+                                        <line x1="54" y1="148" x2="64" y2="156"/>
+                                    </g>
+                                    <g class="char-hover-item" opacity="0">
+                                        <rect x="22" y="2" width="36" height="20" rx="5" stroke="#00ffcc" stroke-width="1.5"/>
+                                        <line x1="27" y1="12" x2="36" y2="12" stroke="#00ffcc"/>
+                                        <line x1="31" y1="8"  x2="31" y2="16" stroke="#00ffcc"/>
+                                        <circle cx="47" cy="10" r="2.5" fill="#00ffcc" stroke="#00ffcc"/>
+                                        <circle cx="52" cy="14" r="2.5" fill="#a855f7" stroke="#a855f7"/>
+                                    </g>
+                                </svg>
+                                <div class="instr-hover-label">DESIGN</div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">DESIGN / PRODUCTION</span>
+                            <button class="instr-name-btn" data-open="alexandre-ultre">Alexandre Ultré</button>
+                            <div class="instr-card-stats">
+                                <span class="instr-stat-loc">
+                                    <svg class="instr-loc-pin" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    FRANCE
+                                </span>
+                                <span>◈ NEREUS GAMES</span>
+                            </div>
+                            <div class="instr-card-ip">▸ ORIGINAL IP · GAMES · STARTUPS</div>
+                            <div class="instr-card-cta">
+                                <span>DECRYPT DOSSIER</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+
+                <!-- ── MC 3: Seigris Park (photo pending — placeholder active) ── -->
+                <li class="instr-name-item" data-member="seigris-park">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap instr-thumb-wrap--photo">
+                            <img class="instr-tbd-img instr-photo-img" src="assets/images/instructors/seigris-park-card.webp" alt="Seigris Park, UI and Concept Artist at 2K (Star Wars Zero Company)" width="1200" height="900" loading="lazy" decoding="async">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ ACTIVE_VETERAN // SECURE</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: SEIGRIS_PARK.DOSSIER</span>
+                                </div>
+                            </div>
+
+                            <div class="instr-character-wrap">
+                                <svg class="instr-character" viewBox="0 0 80 180" fill="none"
+                                     stroke="#00ffcc" stroke-width="1.3"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <g class="char-default">
+                                        <circle cx="40" cy="26" r="14"/>
+                                        <line x1="40" y1="40" x2="40" y2="98"/>
+                                        <line x1="40" y1="55" x2="64" y2="42"/>
+                                        <line x1="64" y1="42" x2="72" y2="30"/>
+                                        <line x1="40" y1="55" x2="20" y2="74"/>
+                                        <rect x="10" y="70" width="18" height="12" rx="3"/>
+                                        <line x1="40" y1="98" x2="27" y2="148"/>
+                                        <line x1="40" y1="98" x2="53" y2="148"/>
+                                        <line x1="27" y1="148" x2="17" y2="156"/>
+                                        <line x1="53" y1="148" x2="63" y2="156"/>
+                                    </g>
+                                    <g class="char-hover-item" opacity="0">
+                                        <path d="M 40,4 L 46,16 L 40,28 L 34,16 Z" stroke="#a855f7" stroke-width="1.5"/>
+                                        <line x1="40" y1="28" x2="40" y2="36" stroke="#00ffcc" stroke-width="1.4"/>
+                                        <circle cx="54" cy="10" r="2.5" fill="#00ffcc" stroke="#00ffcc"/>
+                                        <circle cx="26" cy="10" r="2.5" fill="#a855f7" stroke="#a855f7"/>
+                                    </g>
+                                </svg>
+                                <div class="instr-hover-label">UI / CONCEPT</div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">UI / CONCEPT ART</span>
+                            <button class="instr-name-btn" data-open="seigris-park">Seigris Park</button>
+                            <div class="instr-card-stats">
+                                <span class="instr-stat-loc">
+                                    <svg class="instr-loc-pin" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    CANADA
+                                </span>
+                                <span>◈ 2K INTERACTIVE</span>
+                            </div>
+                            <div class="instr-card-ip">▸ STAR WARS ZERO COMPANY · UNANNOUNCED IP</div>
+                            <div class="instr-card-cta">
+                                <span>DECRYPT DOSSIER</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+
+                <!-- ── MC 4: TBD ── -->
+                <li class="instr-name-item instr-name-item--tbd">
+                    <div class="instr-card-container">
+                        <div class="card-corner card-corner--tl"></div>
+                        <div class="card-corner card-corner--tr"></div>
+                        <div class="card-corner card-corner--bl"></div>
+                        <div class="card-corner card-corner--br"></div>
+
+                        <div class="instr-thumb-wrap">
+                            <div class="instr-tbd-placeholder">
+                                <div class="tbd-grid-bg"></div>
+                                <div class="tbd-scanline"></div>
+                                <div class="tbd-content">
+                                    <span class="tbd-security">◈ CLASSIFIED // PENDING</span>
+                                    <span class="tbd-status">TBD</span>
+                                    <span class="tbd-file">FILE: MASTERCLASS_04.DOSSIER</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="instr-card-info">
+                            <span class="instr-skill-tag">MASTERCLASS FACULTY</span>
+                            <span class="instr-name-btn instr-name-btn--tbd">To Be Announced</span>
+                            <div class="instr-card-stats">
+                                <span>◈ RECRUITING</span>
+                                <span>◈ AAA VETERAN</span>
+                            </div>
+                            <div class="instr-card-cta instr-card-cta--tbd">
+                                <span>DOSSIER LOCKED</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instr-energy-line" aria-hidden="true"></div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ── POPUP — Gaming HUD ────────────────────────────────── -->
+        <div class="instr-popup" id="instr-popup" role="dialog" aria-modal="true" aria-hidden="true">
+
+            <!-- Scan line — GSAP sweeps y from top to bottom on open -->
+            <div class="instr-scan-line" id="instr-scan"></div>
+
+            <!-- Top bar: brand · counter · close -->
+            <div class="instr-popup-topbar">
+                <span class="instr-topbar-brand">◈ INSTRUCTOR PROFILE</span>
+                <span class="instr-topbar-counter" id="instr-counter">01 / 05</span>
+                <button class="instr-popup-close" id="instr-popup-close" aria-label="Close profile">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <line x1="4" y1="4" x2="14" y2="14" stroke="currentColor"
+                              stroke-width="1.6" stroke-linecap="round"/>
+                        <line x1="14" y1="4" x2="4" y2="14" stroke="currentColor"
+                              stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Scrollable container — JS builds one .instr-profile-section per instructor -->
+            <div class="instr-popup-scroller" id="instr-popup-scroller"></div>
+
+            <!-- Footer: navigate between instructors -->
+            <div class="instr-popup-footer">
+                <button class="instr-foot-btn instr-foot-prev" id="instr-foot-prev" disabled aria-label="Previous instructor">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                        <polyline points="10,3 4,8 10,13" stroke="currentColor" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="instr-foot-label" id="instr-prev-name">&nbsp;</span>
+                </button>
+                <div class="instr-foot-dots" id="instr-foot-dots">
+                    <!-- Dots injected by JS (one per instructor) -->
+                </div>
+                <button class="instr-foot-btn instr-foot-next" id="instr-foot-next" aria-label="Next instructor">
+                    <span class="instr-foot-label" id="instr-next-name">&nbsp;</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                        <polyline points="6,3 12,8 6,13" stroke="currentColor" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+
+        </div><!-- /.instr-popup -->
+
+        <!-- Semi-transparent backdrop (click to close) -->
+        <div class="instr-popup-backdrop" id="instr-popup-backdrop"></div>
+
+        <!-- Card-Click bubble helper script for full-card interactive dossiers -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('.instr-card-container').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        // TBD slot cards use a <span> title — no dossier, no
+                        // synthetic click (a span re-click would recurse forever).
+                        const btn = card.querySelector('button.instr-name-btn');
+                        if (!btn) return;
+                        if (e.target.tagName !== 'BUTTON' && !e.target.closest('button')) {
+                            btn.click();
+                        }
+                    });
+                });
+            });
+        </script>
+
+    </main>
+
+    <my-footer></my-footer>
+
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+
+</html>

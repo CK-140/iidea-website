@@ -1,0 +1,1188 @@
+/* ═══════════════════════════════════════════════════════════════
+   COURSE PAGES MAJESTIC UI (Transparent & Scroll Linked)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Theme Variables */
+:root {
+    --course-canvas-bg: #f8fafc;
+    --course-text-main: #0f172a;
+    --course-text-sub: #475569;
+    --course-glass-bg: rgba(255, 255, 255, 0.7);
+    --course-glass-border: rgba(0, 0, 0, 0.05);
+    --course-accent: #4361ee;
+    --course-glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    --course-panel-border: rgba(67, 97, 238, 0.3);
+}
+
+/* Override Native Smooth Scrolling to Fix GSAP Jitter */
+html:has(.page-course) {
+    scroll-behavior: auto !important;
+}
+
+body.game-mode {
+    --course-canvas-bg: #00020a;
+    --course-text-main: #ffffff;
+    --course-text-sub: rgba(255, 255, 255, 0.8);
+    --course-glass-bg: rgba(10, 15, 30, 0.4);
+    --course-glass-border: rgba(0, 255, 204, 0.15);
+    --course-accent: #00ffcc;
+    --course-glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    --course-panel-border: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.5), transparent);
+}
+
+/* Full-Screen Canvas Background */
+.majestic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--course-canvas-bg);
+    transition: background 0.5s ease;
+    /* Force GPU compositing layer — prevents iOS fixed-element scroll jitter */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Ensure body does not cover the canvas */
+.page-course,
+.page-course main,
+.page-course section {
+    background: transparent !important;
+}
+
+/* Main content wrapper transparent */
+.transparent-ui {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    background: transparent !important;
+}
+
+/* Common Panel Setup */
+.majestic-panel {
+    min-height: 100vh;
+    padding: 120px var(--spacing-container, 5vw) 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    /* Explicitly transparent to let canvas shine through */
+    background: transparent !important;
+}
+
+.course-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    /* clip-path portal reveal requires visible overflow on parent */
+    overflow: visible;
+}
+
+/* GSAP-animated elements: declare will-change upfront so
+   compositor thread claims the layer before animation starts */
+#phase-2 .course-container,
+#phase-3 .cur-tabs,
+#phase-3 .cur-panels,
+#phase-3 .glass-module-card,
+#phase-4 .faculty-side,
+#phase-4 .testimonial-side,
+#phase-5 .course-container,
+#phase-5 .course-cta-box {
+    will-change: transform, opacity;
+}
+
+/* Faculty split children need their own stacking context for rotationY */
+.faculty-side,
+.testimonial-side {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* Typography & Tags */
+.course-tag {
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--course-accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.4);
+}
+
+.course-title {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    color: var(--course-text-main);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+body.game-mode .course-title {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 255, 204, 0.2);
+}
+
+.course-sub {
+    font-family: var(--font-body);
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    color: var(--course-text-sub);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+}
+
+body.game-mode .course-sub {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.course-section-heading {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--course-text-main);
+    margin-bottom: 3rem;
+}
+
+body.game-mode .course-section-heading {
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* Glassmorphic Panels */
+.glass-panel,
+.glass-module-card,
+.faculty-glass-card,
+.testimonial-glass-card {
+    background: var(--course-glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--course-glass-border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: var(--course-glass-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: color 0.5s ease, background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+}
+
+body.game-mode .glass-panel::before,
+body.game-mode .glass-module-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--course-panel-border);
+}
+
+/* Scrollytelling Base Prep */
+/* Sections sit visually fixed or translate normally, GSAP handles the logic */
+.scrolly-element {
+    opacity: 0;
+    /* Intial state for GSAP */
+}
+
+/* Phase 1: Hero UI */
+.course-hero-inner {
+    max-width: 800px;
+    z-index: 2;
+}
+
+.course-hud-stats {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 3rem;
+    padding: 20px 30px;
+    background: var(--course-glass-bg);
+    border-radius: 8px;
+    border-left: 2px solid var(--course-accent);
+    backdrop-filter: blur(4px);
+    display: inline-flex;
+}
+
+.hud-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hud-stat-lbl {
+    font-family: var(--font-head);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--course-text-sub);
+}
+
+.hud-stat-val {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    color: var(--course-accent);
+    font-weight: 700;
+}
+
+/* The eligibility stat carries words, not a figure ("Graduates Only"), so it is
+   set smaller than the numeric stats — at 1.2rem Orbitron it would stretch the
+   inline-flex HUD row well past the other three. PGDP + M.Des only (both are
+   graduate-entry programmes); added 2026-08-26 per their content-update docs. */
+.hud-stat-val--text {
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.hud-stat-div {
+    width: 1px;
+    height: 30px;
+    background: var(--course-glass-border);
+}
+
+.course-hero-actions {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.6;
+}
+
+.hero-scroll-indicator span {
+    font-family: var(--font-head);
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    color: #fff;
+}
+
+.hero-scroll-indicator .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, #00ffcc, transparent);
+    animation: scrollLineDrop 2s infinite;
+}
+
+/* Mobile: the hero content (title, meta card, two CTAs) already fills a phone
+   viewport, so the absolute-positioned indicator lands on top of the second
+   button (measured 390x844: hint 724-804px vs "View all programs" 701-749px).
+   Hide it below 768px — the overflowing content is its own scroll cue. */
+@media (max-width: 768px) {
+    .hero-scroll-indicator {
+        display: none;
+    }
+}
+
+@keyframes scrollLineDrop {
+    0% {
+        transform: scaleY(0);
+        transform-origin: top;
+        opacity: 1;
+    }
+
+    50% {
+        transform: scaleY(1);
+        transform-origin: top;
+        opacity: 1;
+    }
+
+    50.1% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+        opacity: 0;
+    }
+}
+
+/* Phase 2: Overview UI */
+.overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.overview-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--course-text-sub);
+    margin-bottom: 1.5rem;
+}
+
+body.game-mode .overview-text p {
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.overview-highlights ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.overview-highlights li {
+    font-size: 1rem;
+    color: var(--course-text-main);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 1rem;
+    background: var(--course-glass-bg);
+    border: 1px solid var(--course-glass-border);
+    border-radius: 6px;
+}
+
+.highlight-check {
+    color: var(--course-accent);
+    font-weight: bold;
+}
+
+/* Phase 3: Curriculum UI */
+.curriculum-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.module-hdr {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+}
+
+.module-num {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    color: var(--course-accent);
+    opacity: 0.3;
+    font-weight: 900;
+}
+
+.module-hdr h3 {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    color: var(--course-text-main);
+    margin: 0;
+}
+
+.module-list {
+    list-style: none;
+}
+
+.module-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--course-text-sub);
+}
+
+.module-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--course-accent);
+    font-weight: bold;
+}
+
+/* Phase 4: Faculty & Testimonials UI */
+.faculty-testimonials-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.faculty-info h3 {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    color: var(--course-text-main);
+    margin-bottom: 1rem;
+}
+
+.faculty-info p {
+    color: var(--course-text-sub);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.btn-ghost-neon {
+    font-family: var(--font-head);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--course-accent);
+    text-decoration: none;
+    border: 1px solid var(--course-glass-border);
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s, filter 0.3s;
+    display: inline-block;
+}
+
+.btn-ghost-neon:hover {
+    background: var(--course-glass-border);
+}
+
+.testimonial-glass-card blockquote {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--course-text-main);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--course-accent);
+    padding-left: 15px;
+}
+
+.testimonial-author {
+    display: flex;
+    flex-direction: column;
+}
+
+.author-name {
+    font-weight: bold;
+    color: var(--course-accent);
+}
+
+.author-role {
+    font-size: 0.8rem;
+    color: var(--course-text-sub);
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+/* Phase 5: CTA UI */
+.final-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.panel-heading {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    color: var(--course-text-main);
+    margin-bottom: 1.5rem;
+}
+
+.batch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--course-glass-bg);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border: 1px solid var(--course-glass-border);
+}
+
+.batch-date {
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    color: var(--course-text-main);
+}
+
+.batch-status {
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border-radius: 2px;
+}
+
+.batch-status.open {
+    background: transparent;
+    color: var(--course-accent);
+    border: 1px solid var(--course-accent);
+}
+
+.batch-status.soon {
+    background: transparent;
+    color: var(--course-text-sub);
+    border: 1px solid var(--course-text-sub);
+}
+
+.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cyber-tag {
+    font-family: var(--font-head);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    padding: 8px 12px;
+    background: var(--course-glass-bg);
+    border: 1px solid var(--course-glass-border);
+    color: var(--course-text-sub);
+    border-radius: 4px;
+}
+
+.course-cta-box {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--course-glass-bg);
+    border: 1px solid var(--course-glass-border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.course-cta-box h2 {
+    font-family: var(--font-head);
+    font-size: 2.5rem;
+    color: var(--course-text-main);
+    margin-bottom: 1rem;
+}
+
+.course-cta-box p {
+    color: var(--course-text-sub);
+    margin-bottom: 2rem;
+}
+
+.btn-xxl {
+    font-size: 1.1rem;
+    padding: 18px 40px;
+    letter-spacing: 0.15em;
+}
+
+.pulse-fx {
+    box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.7);
+    animation: pulseGlow 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulseGlow {
+    to {
+        box-shadow: 0 0 0 20px rgba(0, 255, 204, 0);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO ENTRANCE — CSS keyframes, no JS required
+   Uses specific selectors so non-hero sections aren't affected.
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: perspective(1200px) rotateX(14deg) translateY(32px);
+    }
+
+    to {
+        opacity: 1;
+        transform: perspective(1200px) rotateX(0deg) translateY(0px);
+    }
+}
+
+.course-hero-section .course-tag {
+    animation: heroReveal 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.course-hero-section .course-title {
+    animation: heroReveal 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.course-hero-section .course-sub {
+    animation: heroReveal 0.9s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.course-hero-section .course-hud-stats {
+    animation: heroReveal 0.9s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.course-hero-section .course-hero-actions {
+    animation: heroReveal 0.9s 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   3D CONTENT REVEAL — IntersectionObserver adds .in-view
+   All transitions use opacity + transform (GPU composited layer).
+   will-change declares intent to compositor thread upfront.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Single element — full 3D tilt-rise */
+.reveal-3d {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(22deg) translateY(42px) scale(0.97);
+    transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+}
+
+.reveal-3d.in-view {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0px) scale(1);
+}
+
+/* Simple fade-up — tags and body text */
+.reveal-fade {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    will-change: transform, opacity;
+}
+
+.reveal-fade.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered grid/card reveals — add class to the CONTAINER;
+   every direct child gets the tilt-rise with a cascading delay  */
+.reveal-stagger>* {
+    opacity: 0;
+    transform: perspective(900px) rotateX(18deg) translateY(36px) scale(0.97);
+    transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+}
+
+.reveal-stagger>*:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.reveal-stagger>*:nth-child(2) {
+    transition-delay: 0.17s;
+}
+
+.reveal-stagger>*:nth-child(3) {
+    transition-delay: 0.29s;
+}
+
+.reveal-stagger>*:nth-child(4) {
+    transition-delay: 0.41s;
+}
+
+.reveal-stagger>*.in-view {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0px) scale(1);
+}
+
+/* Honour reduced-motion system preference */
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal-3d,
+    .reveal-fade,
+    .reveal-stagger>*,
+    .course-hero-section .course-tag,
+    .course-hero-section .course-title,
+    .course-hero-section .course-sub,
+    .course-hero-section .course-hud-stats,
+    .course-hero-section .course-hero-actions {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    .overview-grid,
+    .faculty-testimonials-split,
+    .final-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body.page-course.game-mode,
+    body.page-course.game-mode main.transparent-ui {
+        background: var(--course-canvas-bg) !important;
+        background-color: var(--course-canvas-bg) !important;
+    }
+
+    body.page-course.game-mode .course-overview-section,
+    body.page-course.game-mode .course-curriculum-section,
+    body.page-course.game-mode .course-faculty-section,
+    body.page-course.game-mode .course-final-section {
+        background:
+            linear-gradient(180deg, rgba(0, 2, 10, 0.96), rgba(0, 2, 10, 0.9)) !important;
+    }
+
+    body.page-course.game-mode .course-hero-section {
+        background:
+            linear-gradient(180deg, rgba(0, 2, 10, 0.04), rgba(0, 2, 10, 0.72) 86%, rgba(0, 2, 10, 0.96)) !important;
+    }
+
+    .majestic-panel {
+        padding: 60px 16px 40px !important;
+    }
+
+    .glass-panel,
+    .glass-module-card,
+    .faculty-glass-card,
+    .testimonial-glass-card {
+        padding: 1.5rem !important;
+    }
+
+    .course-title {
+        font-size: clamp(2.0rem, 8vw, 3.2rem) !important;
+    }
+
+    .course-hud-stats {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        padding: 16px 20px !important;
+        border-left: none !important;
+        border-top: 2px solid var(--course-accent) !important;
+        text-align: center !important;
+    }
+
+    .hud-stat-item {
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .hud-stat-div {
+        width: 80% !important;
+        height: 1px !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        margin: 4px 0 !important;
+    }
+
+    body.game-mode .hud-stat-div {
+        background: rgba(0, 231, 194, 0.15) !important;
+    }
+
+    .course-hero-actions {
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 12px !important;
+    }
+
+    .course-hero-actions .btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    .curriculum-modules {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .tags-list {
+        justify-content: center;
+    }
+
+    .course-cta-box {
+        padding: 2rem 1.5rem;
+    }
+
+    .btn-xxl {
+        font-size: 1rem;
+        padding: 14px 24px;
+        letter-spacing: 0.1em;
+    }
+}
+
+/* ═══ Discounted application fee — course token overrides ═══════════════════════
+   Base rules live in style.css. Course pages run their own palette
+   (--course-accent / --course-text-*), so re-point the fee atoms at it. */
+.course-cta-box .fee-now {
+    color: var(--course-accent);
+}
+
+.course-cta-box .fee-off {
+    border-color: var(--course-accent);
+    color: var(--course-accent);
+}
+
+/* ═══ Faculty section without the testimonial column ═══════════════════════════
+   Client 2026-08-26 (both content-update docs): the alumni testimonials were
+   removed — the institute hasn't launched, so there are no alumni. That leaves
+   .faculty-testimonials-split (1fr 1fr) with a single child squeezed into half
+   the container, so the solo modifier collapses it to one centred column. */
+.faculty-testimonials-split--solo {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.faculty-testimonials-split--solo .faculty-info p {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 60ch;
+}
+
+/* ═══ Phase 3: Curriculum year tabs ════════════════════════════════════════════
+   Client 2026-08-26 (both content-update docs): "What You Will Master" grew from
+   a flat 4-box grid to the full 3-year (B.Sc.) / 4-year (B.Des.) structure. The
+   docs asked for tabs, an accordion, or a year toggle rather than one long
+   scroll — this is the tab treatment.
+   Panels are display:none / block, NOT GSAP-driven: majesticCanvas reveals the
+   .cur-tabs and .cur-panels wrappers once (see its § 3 branch), so no tween ever
+   owns a module card's opacity. If GSAP still animated the individual cards, a
+   card sitting inside an unselected panel would be stuck at opacity 0 when its
+   tab was later clicked. */
+.curriculum-years {
+    margin-top: 2.5rem;
+}
+
+/* Grid, not flex-wrap: with the B.Des.'s 5 tabs a wrapped flex row stretches the
+   lone 5th item to full width — a slab under four normal tabs. Grid tracks keep
+   every tab the same width and let the odd one sit in its own column. */
+.cur-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 2.5rem;
+}
+
+/* auto-fit lays 8 semester tabs out as 7 + 1 at desktop widths, stranding the
+   last one alone on a second row. With 8 or more tabs, commit to 4 x 2. */
+.cur-tabs:has(.cur-tab:nth-child(8)) {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.cur-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 18px;
+    background: var(--course-glass-bg);
+    border: 1px solid var(--course-glass-border);
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.35s ease, background-color 0.35s ease,
+                box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.cur-tab-yr {
+    font-family: var(--font-head);
+    font-size: 0.55rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--course-accent);
+    opacity: 0.65;
+}
+
+.cur-tab-nm {
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    line-height: 1.25;
+    color: var(--course-text-main);
+}
+
+.cur-tab:hover,
+.cur-tab:focus-visible {
+    border-color: var(--course-accent);
+    transform: translateY(-2px);
+}
+
+.cur-tab.is-active {
+    border-color: var(--course-accent);
+    box-shadow: inset 0 0 0 1px var(--course-accent),
+                0 10px 34px rgba(var(--accent-primary-rgb), 0.16);
+}
+
+.cur-tab.is-active .cur-tab-yr {
+    opacity: 1;
+}
+
+/* ── Panels ───────────────────────────────────────────────────────────────── */
+.cur-panel {
+    display: none;
+}
+
+.cur-panel.is-active {
+    display: block;
+    animation: curPanelIn 0.42s ease both;
+}
+
+@keyframes curPanelIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* §4.3 sibling: reduced motion must land on the visible END state, never a
+   frozen start frame — kill the entrance rather than slowing it. */
+@media (prefers-reduced-motion: reduce) {
+    .cur-panel.is-active { animation: none; }
+    .cur-tab:hover, .cur-tab:focus-visible { transform: none; }
+}
+
+.cur-panel-lead {
+    color: var(--course-text-sub);
+    max-width: 72ch;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.cur-panel-lead strong {
+    color: var(--course-text-main);
+}
+
+/* ── Years 2–3: the five specialization fields ────────────────────────────── */
+.cur-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.cur-field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--course-glass-bg);
+    border: 1px solid var(--course-glass-border);
+    border-radius: 10px;
+}
+
+.cur-field-idx {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--course-accent);
+    opacity: 0.35;
+}
+
+.cur-field-nm {
+    font-family: var(--font-head);
+    font-size: 0.82rem;
+    line-height: 1.3;
+    color: var(--course-text-main);
+}
+
+/* ── Master classes ───────────────────────────────────────────────────────── */
+.cur-mc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.cur-mc {
+    position: relative;
+    padding: 15px 18px 15px 36px;
+    background: var(--course-glass-bg);
+    border: 1px solid var(--course-glass-border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--course-text-sub);
+}
+
+.cur-mc::before {
+    content: '◆';
+    position: absolute;
+    left: 15px;
+    top: 16px;
+    font-size: 0.6rem;
+    color: var(--course-accent);
+}
+
+/* ── Year 4 capstone tracks (B.Des.) ──────────────────────────────────────── */
+.cur-track-grid {
+    margin-top: 24px;
+}
+
+.cur-track-grid .module-num {
+    opacity: 0.55;
+}
+
+/* ── Narrow viewports: two tabs per row, never a 5-high stack ─────────────── */
+@media (max-width: 700px) {
+    /* the :has() rule above outranks a bare .cur-tabs, so repeat it here */
+    .cur-tabs,
+    .cur-tabs:has(.cur-tab:nth-child(8)) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cur-tab { padding: 12px 14px; }
+    .cur-tab-nm { font-size: 0.8rem; }
+    .cur-panel-lead { font-size: 0.94rem; }
+}
+
+/* ═══ Narrow-phone CTA button overflow (pre-existing, found 2026-08-26) ════════
+   .btn-xxl is white-space:nowrap, so "START YOUR APPLICATION" measures ~336px
+   and spills ~18px past the .course-cta-box padding box at 375px. Invisible as a
+   page-level scroll only because main[data-barba-namespace="course"] is
+   overflow-x: clip (style.css end block) — the button was still being cut off.
+   Let it wrap and tighten the metrics on the narrowest phones. */
+@media (max-width: 480px) {
+    /* 2026-09-07: the audit measured this still wrapping to two lines at 390px
+       with the 0.95rem "let it wrap" rule. A one-line CTA reads better than a
+       wrapped one, so shrink the metrics instead: 0.8rem Orbitron at 0.08em
+       measures ~250px + padding, inside the 363px box on a 390px phone. */
+    .course-cta-box .btn-xxl {
+        white-space: nowrap;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        padding: 15px 18px;
+        line-height: 1.3;
+    }
+}
+
+/* ═══ Dead-space trim on short scrollytelling panels (2026-08-26) ══════════════
+   Every .majestic-panel is min-height:100vh with content vertically centred —
+   deliberate scrollytelling rhythm, and correct while a section roughly fills the
+   viewport. It stops working when the content is short: the slack splits evenly
+   above and below, so a 397px block inside a 998px viewport reads as a void
+   rather than as breathing room. Two sections became short and needed trimming;
+   the hero (#phase-1) keeps its full viewport on purpose. */
+
+/* #phase-4 lost its whole right-hand testimonial column (§4.14), roughly halving
+   its content. `:has()` scopes the trim to the solo state, so if real alumni
+   arrive and the two-column layout returns, the full-viewport rhythm comes back
+   on its own with no rule to remember to delete. */
+#phase-4:has(.faculty-testimonials-split--solo) {
+    min-height: auto;
+    padding-top: 96px;
+    padding-bottom: 96px;
+}
+
+/* The year tabs (§4.13) make phase-3's height swing hard between panels — Year 1
+   is four module cards, the Capstone tab is one. A floor on the panel area stops
+   short tabs collapsing the section into mostly-empty viewport, and doubles as a
+   damper on the layout jump between tabs. */
+/* The floor exists because the B.Sc./B.Des. YEAR panels differ wildly in height
+   (Year 1 is four module cards, the Capstone tab is one). The PGDP/M.Des SEMESTER
+   panels are uniform by construction — every one is the same three cells — so they
+   need no floor, and applying one would just add dead space. `.cur-core` is present
+   only on the semester pages, so it makes a clean discriminator. */
+.curriculum-years:not(:has(.cur-core)) .cur-panels {
+    min-height: 26rem;
+}
+
+@media (max-width: 700px) {
+    .cur-panels { min-height: 0; }
+}
+
+/* ═══ Semester curriculum (PGDP + M.Des) ═══════════════════════════════════════
+   Added 2026-08-26 per the PGDP and M.Des content-update docs. Both replace the
+   flat 4-box grid with a semester-by-semester structure driven by the same
+   .curriculum-years tab component the B.Sc./B.Des. year view uses (§4.13) — only
+   the panel contents differ, so initCurriculumTabs and the phase-3 reveal need no
+   per-page special-casing. */
+
+/* The five full-time faculty fields are constant across every semester, so they
+   are stated once above the tabs rather than repeated in all 5 / 8 panels. */
+.cur-core {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--course-glass-border);
+}
+
+.sem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.sem-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px 22px;
+    background: var(--course-glass-bg);
+    border: 1px solid var(--course-glass-border);
+    border-radius: 10px;
+}
+
+/* The milestone runs the full width — it is the semester's headline fact */
+.sem-cell--wide {
+    grid-column: 1 / -1;
+}
+
+.sem-cell-lbl {
+    font-family: var(--font-head);
+    font-size: 0.55rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--course-accent);
+    opacity: 0.7;
+}
+
+.sem-cell-val {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--course-text-main);
+}
+
+/* "—" placeholder: present but clearly empty, so an absent Master Class reads as
+   deliberate rather than as missing content. */
+.sem-cell-val.is-none {
+    color: var(--course-text-sub);
+    opacity: 0.45;
+}
+
+/* Cross-cutting blocks (major selection, internship, capstone) sit below the tabs
+   because they apply across semesters, not within one. */
+.cur-extra {
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 700px) {
+    .sem-grid { grid-template-columns: 1fr; }
+    .sem-cell { padding: 16px 18px; }
+    .sem-cell-val { font-size: 0.92rem; }
+}
+
+/* ── 2026-09-07 audit + client round ─────────────────────────────────────── */
+
+/* Hero CTA row now carries a third action (Download Prospectus, client request);
+   let it wrap instead of squeezing, and drop .doc-dl's standalone top margin. */
+.course-hero-actions { flex-wrap: wrap; }
+.course-hero-actions .doc-dl { margin-top: 0; }
+
+@media (max-width: 768px) {
+    /* Legibility floor for HUD labels that sat at 8.8px on phones */
+    .course-tag,
+    .hud-stat-lbl,
+    .cur-tab-yr,
+    .sem-cell-lbl { font-size: 0.625rem; }
+}
+@media (max-width: 768px) {
+    /* Stacked hero: the prospectus button stretches like Apply / View all */
+    .course-hero-actions .doc-dl { align-self: stretch; width: auto; }
+}
+
+/* Four module cards (B.Sc./B.Des. Year 1, the M.Des. cross-cutting blocks) landed
+   as 3 + 1 with the fourth stranded on its own row anywhere the container fits
+   three 280px columns but not four (~900–1300px). Exactly-four → 2×2; three,
+   five and one are unaffected. Above 1400px four fit in one row naturally. */
+@media (min-width: 701px) and (max-width: 1399px) {
+    .curriculum-modules:has(> .glass-module-card:nth-child(4):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

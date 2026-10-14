@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Static media detail pages contain unique metadata and pre-rendered content.
+         mediaPage.js refreshes these values during Barba navigation. The generic
+         article template is noindex; use a static detail URL for shared links. -->
+    <title>Learning Game Development at iIDEA: Gamonomix&#x27;s Introduction | iIDEA Media</title>
+
+    <!-- Open Graph -->
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Icons & Theme -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="apple-touch-icon" href="assets/images/idea_logo_black_svg_1.svg">
+    <meta name="theme-color" content="#4361ee">
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/media.css?v=20261015release1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+<link rel="canonical" href="https://iidea.co.in/media-learn-game-development.html" data-media-seo="1">
+    <meta name="description" content="Gamonomix introduces iIDEA&#x27;s game development approach: learning from industry veterans, working on projects and building a portfolio from the first year." data-media-seo="1">
+    <meta name="robots" content="index, follow" data-media-seo="1">
+    <meta property="og:type" content="article" data-media-seo="1">
+    <meta property="og:title" content="Learning Game Development at iIDEA: Gamonomix&#x27;s Introduction | iIDEA Media" data-media-seo="1">
+    <meta property="og:description" content="Gamonomix introduces iIDEA&#x27;s game development approach: learning from industry veterans, working on projects and building a portfolio from the first year." data-media-seo="1">
+    <meta property="og:url" content="https://iidea.co.in/media-learn-game-development.html" data-media-seo="1">
+    <meta property="og:image" content="https://iidea.co.in/assets/images/media/learn-to-build-games-logo-v2.webp" data-media-seo="1">
+    <meta property="og:image:width" content="1280" data-media-seo="1">
+    <meta property="og:image:height" content="720" data-media-seo="1">
+    <meta property="og:image:alt" content="Gamonomix with gameplay beside the headline Learn to Build Games" data-media-seo="1">
+    <meta property="og:site_name" content="iIDEA" data-media-seo="1">
+    <meta property="og:locale" content="en_IN" data-media-seo="1">
+    <meta name="twitter:card" content="summary_large_image" data-media-seo="1">
+    <meta name="twitter:title" content="Learning Game Development at iIDEA: Gamonomix&#x27;s Introduction | iIDEA Media" data-media-seo="1">
+    <meta name="twitter:description" content="Gamonomix introduces iIDEA&#x27;s game development approach: learning from industry veterans, working on projects and building a portfolio from the first year." data-media-seo="1">
+    <meta name="twitter:image" content="https://iidea.co.in/assets/images/media/learn-to-build-games-logo-v2.webp" data-media-seo="1">
+    <meta name="twitter:image:alt" content="Gamonomix with gameplay beside the headline Learn to Build Games" data-media-seo="1">
+    <meta property="article:published_time" content="2026-08-19T03:30:02Z" data-media-seo="1">
+    <script type="application/ld+json" data-media-seo="1">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Learning Game Development at iIDEA: Gamonomix's Introduction","description":"Gamonomix introduces iIDEA's game development approach: learning from industry veterans, working on projects and building a portfolio from the first year.","image":"https://iidea.co.in/assets/images/media/learn-to-build-games-logo-v2.webp","datePublished":"2026-08-19T03:30:02Z","dateModified":"2026-10-03","author":{"@type":"Person","name":"Gamonomix","url":"https://www.instagram.com/gamonomix/","sameAs":["https://www.instagram.com/gamonomix/"]},"publisher":{"@type":"Organization","name":"iIDEA","url":"https://iidea.co.in/"},"mainEntityOfPage":"https://iidea.co.in/media-learn-game-development.html","video":{"@id":"https://iidea.co.in/media-learn-game-development.html#video"}},{"@type":"VideoObject","@id":"https://iidea.co.in/media-learn-game-development.html#video","name":"Learning Game Development at iIDEA: Gamonomix's Introduction","description":"Gamonomix introduces iIDEA's game development approach: learning from industry veterans, working on projects and building a portfolio from the first year.","thumbnailUrl":["https://iidea.co.in/assets/images/media/learn-to-build-games-logo-v2.webp"],"uploadDate":"2026-08-19T03:30:02Z","duration":"PT51.968S","inLanguage":"hi","url":"https://iidea.co.in/media-learn-game-development.html","sameAs":"https://www.instagram.com/reel/DcNOfhcjpOn/","author":{"@type":"Person","name":"Gamonomix","url":"https://www.instagram.com/gamonomix/","sameAs":["https://www.instagram.com/gamonomix/"]},"transcript":"हम सब काफी सालों से FIFA, Star Wars, Mafia और Gears of War जैसे बड़े-बड़े games खेलते आए हैं। What if तुम ऐसे लोगों से सीख पाओ जिन्होंने इन games पर काम किया है? ये सिर्फ एक hypothetical situation नहीं है।\n\niIDEA has launched in India. एक ऐसा game design institute जिसे AAA और mobile gaming industry के veterans run कर रहे हैं। ऐसे लोग जिन्होंने games actually बनाए और ship किए। और ये international instructors हैं, by the way.\n\nये तुम्हारा typical college नहीं है जहाँ पर तुमने चार साल classroom के अंदर blackboard के सामने निकाल दिए, professors आए, theories सिखाईं और निकल गए। यहाँ first year से ही तुम projects पर काम करने लगोगे, industry का exposure लेने लगोगे और खुद का portfolio build करने लगोगे। Their focus is on making you workforce ready.\n\nCareer सिर्फ game designer बनने तक limited नहीं है। Freelancing, indie game development, content creation, esports, Roblox और Minecraft जैसे games के लिए custom mods बनाना। iIDEA will prepare you for all of this. तो अगर तुम इस growing industry का हिस्सा बनना चाहते हो, check out iIDEA. Link is in my bio.","contentUrl":"https://iidea.co.in/assets/videos/media/learn-game-development.mp4"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://iidea.co.in/"},{"@type":"ListItem","position":2,"name":"Media","item":"https://iidea.co.in/media.html"},{"@type":"ListItem","position":3,"name":"Learning Game Development at iIDEA: Gamonomix's Introduction","item":"https://iidea.co.in/media-learn-game-development.html"}]}]}</script>
+</head>
+
+<body class="game-mode page-media page-article" data-barba="wrapper">
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <my-header></my-header>
+
+    <main id="main-content" data-barba="container" data-barba-namespace="article" data-post="learn-game-development-gamonomix">
+
+        <!-- Scroll-reactive ambient canvas (mediaPage.js, calm variant) -->
+        <canvas class="media-bg-canvas" aria-hidden="true"></canvas>
+
+        <!-- Reading progress -->
+        <div class="ma-progress" aria-hidden="true"></div>
+
+        <article class="ma-article" data-reveal-skip>
+
+            <div class="ma-top">
+                <a class="ma-back" href="media.html">
+                    <span class="ma-back-ring" aria-hidden="true">←</span>
+                    <span>GO BACK</span>
+                </a>
+            </div>
+
+            <!-- Hero media: image / video facade, injected per-post -->
+            <div class="ma-hero-frame">
+                <div id="ma-hero-media"><video class="ma-yt-iframe ma-local-video" controls playsinline preload="none" poster="assets/images/media/learn-to-build-games-logo-v2.webp" aria-label="Learning Game Development at iIDEA: Gamonomix&#39;s Introduction">
+                <source src="assets/videos/media/learn-game-development.mp4" type="video/mp4">
+                <track kind="captions" src="assets/videos/media/learn-game-development.vtt" srclang="hi" label="Hindi / Hinglish">
+                <a href="https://www.instagram.com/reel/DcNOfhcjpOn/">Watch on Instagram</a>
+            </video></div>
+            </div>
+
+            <header class="ma-head">
+                <div id="ma-meta"><span class="mt-cat mt-cat--guidance">CAREER GUIDANCE</span>
+            <span class="ma-meta-author"><span class="m-avatar m-avatar--mono" style="width:24px;height:24px" aria-hidden="true">G</span><span>GAMONOMIX</span></span>
+            <span class="mt-date">19 AUG 2026</span><span class="mt-dur">0:52 WATCH</span></div>
+                <h1 id="ma-title">Learning Game Development at iIDEA: Gamonomix&#x27;s Introduction</h1>
+            </header>
+
+            <div class="ma-layout">
+                <div class="ma-main">
+                    <div class="ma-body" id="ma-body"><p>In this creator collaboration, Gamonomix introduces iIDEA and asks what it would be like to learn from people who have worked on games students already play.</p><p>He describes a project-focused approach with industry exposure and portfolio building from the first year. The reel also discusses routes beyond a single game designer role, including independent development and creating custom content for games. Explore the current programme pages for course-specific details.</p><p><a href="https://www.instagram.com/reel/DcNOfhcjpOn/" target="_blank" rel="noopener noreferrer">Watch the original on Instagram ↗</a> · <a href="https://www.instagram.com/iidea_college/" target="_blank" rel="noopener noreferrer">Follow iIDEA on Instagram ↗</a></p><h2>What this clip explores</h2><ul><li>Use projects to connect classroom learning with practical game development.</li><li>Build a portfolio that demonstrates what you can make.</li><li>Explore different ways of contributing to games, from independent projects to custom content.</li></ul><h2>English transcript translation</h2><p>Translated from the Hindi/Hinglish speech. The description reflects the creator&#x27;s introduction; current programme pages provide the course details.</p><p>We have been playing big games such as FIFA, Star Wars, Mafia and Gears of War for years. What if you could learn from people who worked on those games? This is not just a hypothetical situation.</p><p>iIDEA has launched in India: a game design institute run by veterans of the AAA and mobile gaming industry, people who have actually made and shipped games. These are international instructors, by the way.</p><p>This is not your typical college where you spend four years in a classroom in front of a blackboard, with professors coming in, teaching theory and leaving. Here, you will start working on projects from the first year, gain industry exposure and build your own portfolio. Their focus is on making you workforce ready.</p><p>A career is not limited to becoming a game designer. There is freelancing, indie game development, content creation, esports, and making custom mods for games such as Roblox and Minecraft. iIDEA will prepare you for all of this.</p><p>If you want to be part of this growing industry, check out iIDEA. The link is in my bio.</p><details class="ma-transcript"><summary>Read the Hindi/Hinglish transcript</summary><div lang="hi"><p>हम सब काफी सालों से FIFA, Star Wars, Mafia और Gears of War जैसे बड़े-बड़े games खेलते आए हैं। What if तुम ऐसे लोगों से सीख पाओ जिन्होंने इन games पर काम किया है? ये सिर्फ एक hypothetical situation नहीं है।</p><p>iIDEA has launched in India. एक ऐसा game design institute जिसे AAA और mobile gaming industry के veterans run कर रहे हैं। ऐसे लोग जिन्होंने games actually बनाए और ship किए। और ये international instructors हैं, by the way.</p><p>ये तुम्हारा typical college नहीं है जहाँ पर तुमने चार साल classroom के अंदर blackboard के सामने निकाल दिए, professors आए, theories सिखाईं और निकल गए। यहाँ first year से ही तुम projects पर काम करने लगोगे, industry का exposure लेने लगोगे और खुद का portfolio build करने लगोगे। Their focus is on making you workforce ready.</p><p>Career सिर्फ game designer बनने तक limited नहीं है। Freelancing, indie game development, content creation, esports, Roblox और Minecraft जैसे games के लिए custom mods बनाना। iIDEA will prepare you for all of this. तो अगर तुम इस growing industry का हिस्सा बनना चाहते हो, check out iIDEA. Link is in my bio.</p></div></details><p><a href="programs.html">Explore current game design programmes</a>.</p></div>
+                    <div class="ma-author-card" id="ma-author"><div class="ma-author-photo"><span class="m-avatar m-avatar--mono" style="width:84px;height:84px" aria-hidden="true">G</span></div>
+            <div class="ma-author-info">
+                <span class="ma-author-label">FEATURED CREATOR</span>
+                <h3>Gamonomix</h3>
+                <span class="ma-author-role">GAMING CREATOR</span>
+                <p>Gaming creator behind Gamonomix. These videos were published in collaboration with iIDEA.</p>
+                <div class="ma-author-links">
+                    <a href="https://www.instagram.com/gamonomix/" target="_blank" rel="noopener noreferrer">VIEW CREATOR →</a>
+                    <a href="https://www.instagram.com/iidea_college/" target="_blank" rel="noopener noreferrer">iIDEA ON INSTAGRAM ↗</a>
+                </div>
+            </div></div>
+                </div>
+                <aside class="ma-side" id="ma-side" aria-label="Recent posts"><div class="ma-side-inner">
+                <div class="ma-side-label">RECENT POSTS</div>
+                <a class="ma-side-row" href="media-wolverine-review-talk.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/wolverine-review-talk-logo-v2.webp" alt="Wolverine gameplay beside the headline Wolverine Review Talk and the official iIDEA logo" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">INDUSTRY</span>
+                            <span class="ma-side-title">Wolverine Review Talk: Gamers ECG's Creator Commentary</span>
+                            <span class="mt-date">12 SEP 2026</span>
+                        </div>
+                    </a><a class="ma-side-row" href="media-gta-6-fridge-scene.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/gta-6-design-choices-logo-v2.webp" alt="Sanchit Sharma with a microphone beside the headline GTA 6 Design Choices" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">DESIGN CRAFT</span>
+                            <span class="ma-side-title">GTA 6's Fridge Scene: Game Design Choices with Sanchit Sharma</span>
+                            <span class="mt-date">04 SEP 2026</span>
+                        </div>
+                    </a><a class="ma-side-row" href="media-f1-25-giveaway.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/f1-25-community-giveaway-logo-v2.webp" alt="Gamonomix and racing gameplay beside F1 25 Community Giveaway and Archived Campaign" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">ARCHIVED CAMPAIGN</span>
+                            <span class="ma-side-title">iIDEA and Gamonomix: F1 25 Community Giveaway Archive</span>
+                            <span class="mt-date">04 SEP 2026</span>
+                        </div>
+                    </a><a class="ma-side-row" href="media-beyond-the-game.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/beyond-the-game-logo-v2.webp" alt="iIDEA instructors beside the Beyond the Game series trailer title" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">INDUSTRY</span>
+                            <span class="ma-side-title">Beyond the Game: iIDEA's Gaming Industry Podcast Trailer</span>
+                            <span class="mt-date">01 SEP 2026</span>
+                        </div>
+                    </a>
+            </div></aside>
+            </div>
+
+            <section class="ma-more-section" aria-label="More from iIDEA Media" data-reveal-skip>
+                <div class="ma-more-label">MORE TRANSMISSIONS</div>
+                <div id="ma-more"><a class="ma-more-card" href="media-wolverine-review-talk.html">
+                    <div class="mt-thumb">
+                <img src="assets/images/media/wolverine-review-talk-logo-v2.webp" alt="Wolverine gameplay beside the headline Wolverine Review Talk and the official iIDEA logo" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+                    <div>
+                        <span class="mt-cat mt-cat--industry">INDUSTRY</span>
+                        <h4>Wolverine Review Talk: Gamers ECG's Creator Commentary</h4>
+                        <span class="mt-date">12 SEP 2026</span>
+                    </div>
+                </a><a class="ma-more-card" href="media-gta-6-fridge-scene.html">
+                    <div class="mt-thumb">
+                <img src="assets/images/media/gta-6-design-choices-logo-v2.webp" alt="Sanchit Sharma with a microphone beside the headline GTA 6 Design Choices" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+                    <div>
+                        <span class="mt-cat mt-cat--craft">DESIGN CRAFT</span>
+                        <h4>GTA 6's Fridge Scene: Game Design Choices with Sanchit Sharma</h4>
+                        <span class="mt-date">04 SEP 2026</span>
+                    </div>
+                </a><a class="ma-more-card" href="media-f1-25-giveaway.html">
+                    <div class="mt-thumb">
+                <img src="assets/images/media/f1-25-community-giveaway-logo-v2.webp" alt="Gamonomix and racing gameplay beside F1 25 Community Giveaway and Archived Campaign" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+                    <div>
+                        <span class="mt-cat mt-cat--news">ARCHIVED CAMPAIGN</span>
+                        <h4>iIDEA and Gamonomix: F1 25 Community Giveaway Archive</h4>
+                        <span class="mt-date">04 SEP 2026</span>
+                    </div>
+                </a></div>
+            </section>
+
+        </article>
+
+    </main>
+
+    <my-footer></my-footer>
+
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+
+</html>

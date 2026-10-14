@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>M.Des. in Game Design | iIDEA Game Development Institute</title>
+    <meta name="description"
+        content="2-Year Master of Design Programme in Game Design. Research, design theory, and innovation in digital entertainment. Indore, India.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://iidea.co.in/course-mdes.html">
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Icons & Theme -->
+    <link class="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="apple-touch-icon" href="assets/images/idea_logo_black_svg_1.svg">
+    <meta name="theme-color" content="#4361ee">
+    <meta name="msapplication-TileColor" content="#4361ee">
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/course.css?v=20261015release1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+</head>
+
+<body class="game-mode page-course" data-barba="wrapper">
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <my-header></my-header>
+
+    <main id="main-content" data-barba="container" data-barba-namespace="course" class="transparent-ui">
+
+        <!-- ── HERO: Phase 1 ──────────────────────────────────────────────── -->
+        <section class="course-hero-section majestic-panel" id="phase-1">
+            <div class="course-hero-inner">
+                <span class="course-tag">// MASTER OF DESIGN · FULL-TIME INTENSIVE · 2 YEARS</span>
+                <h1 class="course-title">
+                    M.Des. in Game Design
+                </h1>
+                <p class="course-sub">
+                    Push the boundaries of interactive entertainment. 
+                    Prepare for senior creative director, design lead, and interactive innovation roles.
+                </p>
+                
+                <div class="course-hud-stats">
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-lbl">DURATION</span>
+                        <span class="hud-stat-val">2 Years</span>
+                    </div>
+                    <div class="hud-stat-div"></div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-lbl">ANNUAL FEE</span>
+                        <span class="hud-stat-val">₹11L / yr</span>
+                    </div>
+                    <div class="hud-stat-div"></div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-lbl">SEATS</span>
+                        <span class="hud-stat-val">20</span>
+                    </div>
+                    <div class="hud-stat-div"></div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-lbl">ELIGIBILITY</span>
+                        <span class="hud-stat-val hud-stat-val--text">Graduates Only</span>
+                    </div>
+                </div>
+
+                <div class="course-hero-actions">
+                    <a href="contact.html" class="btn btn-primary btn-lg custom-glow">
+                        APPLY NOW →
+                    </a>
+                    <a href="programs.html" class="btn btn-outline btn-lg">
+                        VIEW ALL PROGRAMS
+                    </a>
+                    <a href="assets/docs/iIDEA-Prospectus-2026-27.pdf" class="btn btn-outline btn-lg doc-dl" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download Prospectus</span></a>
+                </div>
+            </div>
+            
+            <div class="hero-scroll-indicator">
+                <span>SCROLL TO INITIATE</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- ── PROGRAM OVERVIEW: Phase 2 ────────────────────────────────────── -->
+        <section class="course-overview-section majestic-panel" id="phase-2">
+            <div class="course-container">
+                <span class="course-tag">// SYSTEM OVERVIEW</span>
+                <h2 class="course-section-heading">Lead & Innovate From Day 1</h2>
+
+                <div class="overview-grid">
+                    <div class="overview-text">
+                        <p>M.Des. in Game Design is a graduate-entry Master's programme built for students who want to go beyond craft into leadership. The first 12 months lay the same intensive, industry-facing foundation as our PGDP: direct access to working professionals, real studio pipelines, and a five-field core taught by full-time industry faculty.</p>
+                        <p>The second year moves into advanced specialization and a 6-month thesis project, developed under senior creative direction. Graduates leave with a defended thesis, a director-level portfolio piece, and a professional network built over two full years in the industry.</p>
+                    </div>
+                    <div class="overview-highlights">
+                        <ul>
+                            <li><span class="highlight-check">✓</span> <strong>Shared Foundation, Built to Scale:</strong> The first year mirrors our PGDP structure, so students enter Year 2 with a full 12 months of industry-grade fundamentals already behind them.</li>
+                            <li><span class="highlight-check">✓</span> <strong>Advanced Specialization:</strong> Year 2 layers senior-level Master Classes (Narrative Design, Multiplayer Programming, and further craft topics) on top of the five-field core.</li>
+                            <li><span class="highlight-check">✓</span> <strong>Thesis-Led Leadership Track:</strong> A 6-month final project, defended and reviewed as the centerpiece of graduation, positioned as a director-level portfolio piece rather than a student exercise.</li>
+                            <li><span class="highlight-check">✓</span> <strong>Two Years, One Continuous Network:</strong> Extended time with full-time faculty and a wider span of Master Class instructors than any of our other programmes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SPECIALIZATIONS & CURRICULUM: Phase 3 ───────────────────────── -->
+        <section class="course-curriculum-section majestic-panel" id="phase-3">
+            <div class="course-container">
+                <span class="course-tag">// CORE MODULES</span>
+                <h2 class="course-section-heading">What You Will Master</h2>
+
+                <div class="curriculum-years">
+                    <div class="cur-core">
+                        <p class="cur-panel-lead">Five full-time faculty run continuously across all 8 semesters as a constant backbone; they are not tied to any single semester or year. Semesters 1 to 4 are identical to the PGDP structure; Semesters 5 to 8 are M.Des.-exclusive.</p>
+                        <div class="cur-field-grid">
+                            <div class="cur-field">
+                                <span class="cur-field-idx">01</span>
+                                <span class="cur-field-nm">Game Design</span>
+                            </div>
+                            <div class="cur-field">
+                                <span class="cur-field-idx">02</span>
+                                <span class="cur-field-nm">Technical Design / Programming</span>
+                            </div>
+                            <div class="cur-field">
+                                <span class="cur-field-idx">03</span>
+                                <span class="cur-field-nm">Level Design</span>
+                            </div>
+                            <div class="cur-field">
+                                <span class="cur-field-idx">04</span>
+                                <span class="cur-field-nm">Environmental Art</span>
+                            </div>
+                            <div class="cur-field">
+                                <span class="cur-field-idx">05</span>
+                                <span class="cur-field-nm">Technical Art</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cur-tabs" role="tablist" aria-label="Curriculum by semester">
+                        <button type="button" class="cur-tab is-active" role="tab"
+                                id="cur-tab-s1" aria-controls="cur-panel-s1"
+                                aria-selected="true" tabindex="0">
+                            <span class="cur-tab-yr">Semester 1</span>
+                            <span class="cur-tab-nm">Months 1 to 3</span>
+                        </button>
+                        <button type="button" class="cur-tab" role="tab"
+                                id="cur-tab-s2" aria-controls="cur-panel-s2"
+                                aria-selected="false" tabindex="-1">
+                            <span class="cur-tab-yr">Semester 2</span>
+                            <span class="cur-tab-nm">Months 4 to 6</span>
+                        </button>
+                        <button type="button" class="cur-tab" role="tab"
+                                id="cur-tab-s3" aria-controls="cur-panel-s3"
+                                aria-selected="false" tabindex="-1">
+                            <span class="cur-tab-yr">Semester 3</span>
+                            <span class="cur-tab-nm">Months 7 to 9</span>
+                        </button>
+                        <button type="button" class="cur-tab" role="tab"
+                                id="cur-tab-s4" aria-controls="cur-panel-s4"
+                                aria-selected="false" tabindex="-1">
+                            <span class="cur-tab-yr">Semester 4</span>
+                            <span class="cur-tab-nm">Months 10 to 12</span>
+                        </button>
+                        <button type="button" class="cur-tab" role="tab"
+                                id="cur-tab-s5" aria-controls="cur-panel-s5"
+                                aria-selected="false" tabindex="-1">
+                            <span class="cur-tab-yr">Semester 5</span>
+                            <span class="cur-tab-nm">Months 13 to 15</span>
+                        </button>
+                        <button type="button" class="cur-tab" role="tab"
+                                id="cur-tab-s6" aria-controls="cur-panel-s6"
+                                aria-selected="false" tabindex="-1">
+                            <span class="cur-tab-yr">Semester 6</span>
+                            <span class="cur-tab-nm">Months 16 to 18</span>
+                        </button>
+                        <button type="button" class="cur-tab" role="tab"
+                                id="cur-tab-s7" aria-controls="cur-panel-s7"
+                                aria-selected="false" tabindex="-1">
+                            <span class="cur-tab-yr">Semester 7</span>
+                            <span class="cur-tab-nm">Months 19 to 21</span>
+                        </button>
+                        <button type="button" class="cur-tab" role="tab"
+                                id="cur-tab-s8" aria-controls="cur-panel-s8"
+                                aria-selected="false" tabindex="-1">
+                            <span class="cur-tab-yr">Semester 8</span>
+                            <span class="cur-tab-nm">Months 22 to 24</span>
+                        </button>
+                    </div>
+
+                    <div class="cur-panels">
+                        <div class="cur-panel is-active" role="tabpanel"
+                             id="cur-panel-s1" aria-labelledby="cur-tab-s1">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val">Ludology</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val">Foundation phase begins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cur-panel" role="tabpanel"
+                             id="cur-panel-s2" aria-labelledby="cur-tab-s2">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val">UI/UMG Design</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val">UEFN / Fortnite Creative</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val">Major selection opens: choose a minimum of 3 of the 5 core fields</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cur-panel" role="tabpanel"
+                             id="cur-panel-s3" aria-labelledby="cur-tab-s3">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val">Cinematic Design</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val">Minecraft World-Building</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cur-panel" role="tabpanel"
+                             id="cur-panel-s4" aria-labelledby="cur-tab-s4">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val">Technical Art: Advanced</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val">Sound Design</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val">Mandatory summer internship &middot; PGDP exit point / M.Des. upgrade decision</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cur-panel" role="tabpanel"
+                             id="cur-panel-s5" aria-labelledby="cur-tab-s5">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val">Narrative Design</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val">M.Des. Year 2 begins: advanced specialization track</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cur-panel" role="tabpanel"
+                             id="cur-panel-s6" aria-labelledby="cur-tab-s6">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val">Multiplayer Programming</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val">Final project proposal locked</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cur-panel" role="tabpanel"
+                             id="cur-panel-s7" aria-labelledby="cur-tab-s7">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val">Final Project, Part 1 of 2 (the 6-month project spans Semesters 7 and 8)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cur-panel" role="tabpanel"
+                             id="cur-panel-s8" aria-labelledby="cur-tab-s8">
+                            <div class="sem-grid">
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">Master Class</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                                <div class="sem-cell">
+                                    <span class="sem-cell-lbl">UGC Master Class</span>
+                                    <span class="sem-cell-val is-none">None</span>
+                                </div>
+                                <div class="sem-cell sem-cell--wide">
+                                    <span class="sem-cell-lbl">Milestone</span>
+                                    <span class="sem-cell-val">Final Project, Part 2: thesis defense + final portfolio review</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cur-extra">
+                        <div class="curriculum-modules">
+                            <div class="glass-module-card">
+                                <div class="module-hdr">
+                                    <span class="module-num">01</span>
+                                    <h3>Major Selection</h3>
+                                </div>
+                                <ul class="module-list">
+                                    <li>Specialization choice begins after Semester 2</li>
+                                    <li>A minimum of 3 majors from the 5 core fields</li>
+                                    <li>The same selection model used across B.Sc., B.Des. and PGDP</li>
+                                </ul>
+                            </div>
+                            <div class="glass-module-card">
+                                <div class="module-hdr">
+                                    <span class="module-num">02</span>
+                                    <h3>Mandatory Summer Internship</h3>
+                                </div>
+                                <ul class="module-list">
+                                    <li>Runs after Year 1, at the end of Semester 4</li>
+                                    <li>Mandatory, required in order to progress into Year 2</li>
+                                    <li>The shared foundation&rsquo;s closing milestone</li>
+                                </ul>
+                            </div>
+                            <div class="glass-module-card">
+                                <div class="module-hdr">
+                                    <span class="module-num">03</span>
+                                    <h3>PGDP Exit Point / M.Des. Upgrade</h3>
+                                </div>
+                                <ul class="module-list">
+                                    <li>The end of Semester 4 is the shared-foundation decision point</li>
+                                    <li>PGDP students either exit with the diploma&hellip;</li>
+                                    <li>&hellip;or upgrade into M.Des. Year 2 and continue</li>
+                                </ul>
+                            </div>
+                            <div class="glass-module-card">
+                                <div class="module-hdr">
+                                    <span class="module-num">04</span>
+                                    <h3>6-Month Final Project: Semesters 7 and 8</h3>
+                                </div>
+                                <ul class="module-list">
+                                    <li>No new Master Class content runs across these two semesters</li>
+                                    <li>Both are dedicated to the final project and its thesis defense</li>
+                                    <li>Mentored by the five full-time faculty</li>
+                                    <li>Reviewed by rotating Master Class instructors</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── FACULTY & TESTIMONIALS: Phase 4 ───────────────────────────── -->
+        <section class="course-faculty-section majestic-panel" id="phase-4">
+            <div class="course-container">
+                <div class="faculty-testimonials-split faculty-testimonials-split--solo">
+                    
+                    <!-- Faculty -->
+                    <div class="faculty-side">
+                        <span class="course-tag">// INSTRUCTORS</span>
+                        <h2 class="course-section-heading">Learn From Directors</h2>
+                        <div class="faculty-glass-card">
+                            <div class="faculty-info">
+                                <h3>Industry Experts</h3>
+                                <p>Your mentors aren't just academics; they are seasoned developers who have shipped titles at major studios. They bring current industry practices, production realities, and professional networks directly into the classroom.</p>
+                                <a href="instructors.html" class="btn-ghost-neon">MEET ALL FACULTY →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- ── BATCHES, CAREERS & CTA: Phase 5 ───────────────────────────── -->
+        <section class="course-final-section majestic-panel" id="phase-5">
+            <div class="course-container">
+
+                <div class="final-grid">
+                    <!-- Batches -->
+                    <div class="glass-panel batches-panel">
+                        <span class="course-tag">// LAUNCH WINDOWS</span>
+                        <h3 class="panel-heading">Upcoming Batches</h3>
+                        <div class="batch-row">
+                            <div class="batch-date">NOVEMBER 2026</div>
+                            <div class="batch-status open">UPCOMING BATCH</div>
+                        </div>
+                    </div>
+
+                    <!-- Careers -->
+                    <div class="glass-panel careers-panel">
+                        <span class="course-tag">// CAREER OUTCOMES</span>
+                        <h3 class="panel-heading">Your Future Roles</h3>
+                        <div class="tags-list">
+                            <span class="cyber-tag">Creative Director</span>
+                            <span class="cyber-tag">Lead Systems Designer</span>
+                            <span class="cyber-tag">Narrative Architect</span>
+                            <span class="cyber-tag">Interactive Researcher</span>
+                            <span class="cyber-tag">Lead Gameplay Designer</span>
+                            <span class="cyber-tag">Executive Producer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final CTA -->
+                <div class="course-cta-box">
+                    <h2>Ready to Lead?</h2>
+                    <p>20 seats per cohort. Merit-based selection. ₹5,000 application fee.</p>
+                    <a href="contact.html" class="btn btn-primary btn-xxl pulse-fx">
+                        START YOUR APPLICATION
+                    </a>
+                    <a href="assets/docs/iIDEA-Prospectus-2026-27.pdf" class="btn btn-outline btn-lg doc-dl" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download Prospectus</span></a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <my-footer></my-footer>
+
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/majesticCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+
+</html>

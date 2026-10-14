@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Static media detail pages contain unique metadata and pre-rendered content.
+         mediaPage.js refreshes these values during Barba navigation. The generic
+         article template is noindex; use a static detail URL for shared links. -->
+    <title>GTA 6&#x27;s Fridge Scene: Game Design Choices with Sanchit Sharma | iIDEA Media</title>
+
+    <!-- Open Graph -->
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Icons & Theme -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="apple-touch-icon" href="assets/images/idea_logo_black_svg_1.svg">
+    <meta name="theme-color" content="#4361ee">
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/media.css?v=20261015release1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+<link rel="canonical" href="https://iidea.co.in/media-gta-6-fridge-scene.html" data-media-seo="1">
+    <meta name="description" content="Sanchit explores why a simple fridge interaction can become a complex animation and inventory problem in GTA 6. A game development insight with iIDEA." data-media-seo="1">
+    <meta name="robots" content="index, follow" data-media-seo="1">
+    <meta property="og:type" content="article" data-media-seo="1">
+    <meta property="og:title" content="GTA 6&#x27;s Fridge Scene: Game Design Choices with Sanchit Sharma | iIDEA Media" data-media-seo="1">
+    <meta property="og:description" content="Sanchit explores why a simple fridge interaction can become a complex animation and inventory problem in GTA 6. A game development insight with iIDEA." data-media-seo="1">
+    <meta property="og:url" content="https://iidea.co.in/media-gta-6-fridge-scene.html" data-media-seo="1">
+    <meta property="og:image" content="https://iidea.co.in/assets/images/media/gta-6-design-choices-logo-v2.webp" data-media-seo="1">
+    <meta property="og:image:width" content="1280" data-media-seo="1">
+    <meta property="og:image:height" content="720" data-media-seo="1">
+    <meta property="og:image:alt" content="Sanchit Sharma with a microphone beside the headline GTA 6 Design Choices" data-media-seo="1">
+    <meta property="og:site_name" content="iIDEA" data-media-seo="1">
+    <meta property="og:locale" content="en_IN" data-media-seo="1">
+    <meta name="twitter:card" content="summary_large_image" data-media-seo="1">
+    <meta name="twitter:title" content="GTA 6&#x27;s Fridge Scene: Game Design Choices with Sanchit Sharma | iIDEA Media" data-media-seo="1">
+    <meta name="twitter:description" content="Sanchit explores why a simple fridge interaction can become a complex animation and inventory problem in GTA 6. A game development insight with iIDEA." data-media-seo="1">
+    <meta name="twitter:image" content="https://iidea.co.in/assets/images/media/gta-6-design-choices-logo-v2.webp" data-media-seo="1">
+    <meta name="twitter:image:alt" content="Sanchit Sharma with a microphone beside the headline GTA 6 Design Choices" data-media-seo="1">
+    <meta property="article:published_time" content="2026-09-04T09:38:05Z" data-media-seo="1">
+    <script type="application/ld+json" data-media-seo="1">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"GTA 6's Fridge Scene: Game Design Choices with Sanchit Sharma","description":"Sanchit explores why a simple fridge interaction can become a complex animation and inventory problem in GTA 6. A game development insight with iIDEA.","image":"https://iidea.co.in/assets/images/media/gta-6-design-choices-logo-v2.webp","datePublished":"2026-09-04T09:38:05Z","dateModified":"2026-10-03","author":{"@type":"Person","name":"Sanchit Sharma","url":"https://www.instagram.com/sanchit.gamedev/","sameAs":["https://www.instagram.com/sanchit.gamedev/"]},"publisher":{"@type":"Organization","name":"iIDEA","url":"https://iidea.co.in/"},"mainEntityOfPage":"https://iidea.co.in/media-gta-6-fridge-scene.html","video":{"@id":"https://iidea.co.in/media-gta-6-fridge-scene.html#video"}},{"@type":"VideoObject","@id":"https://iidea.co.in/media-gta-6-fridge-scene.html#video","name":"GTA 6's Fridge Scene: Game Design Choices with Sanchit Sharma","description":"Sanchit explores why a simple fridge interaction can become a complex animation and inventory problem in GTA 6. A game development insight with iIDEA.","thumbnailUrl":["https://iidea.co.in/assets/images/media/gta-6-design-choices-logo-v2.webp"],"uploadDate":"2026-09-04T09:38:05Z","duration":"PT64.4S","inLanguage":"hi","url":"https://iidea.co.in/media-gta-6-fridge-scene.html","sameAs":"https://www.instagram.com/reel/Dc3DmTtBgho/","author":{"@type":"Person","name":"Sanchit Sharma","url":"https://www.instagram.com/sanchit.gamedev/","sameAs":["https://www.instagram.com/sanchit.gamedev/"]},"transcript":"क्या तुम्हें भी लगता है कि GTA 6 का ये फ्रिज वाला सीन Uncharted जैसा animated क्यों नहीं है? Rockstar आलसी नहीं है, but ये problem ही इतनी complex है कि आज तक किसी game ने इसे solve नहीं किया है। Welcome to iIDEA College Presents: 30 Days, 30 Gamedev Insights.\n\nआज तक जितने भी games में तुमने फ्रिज में से चीजें निकाली हैं, उनमें से बस वो front वाली चीजें ही निकलेंगी जो सामने हैं। और इसलिए games में fridge almost खाली होते हैं। But घरों के fridge ऐसे नहीं होते, और GTA 6 का fridge resemble करता है जैसे हम लोग fridge में सामान रखते हैं। Jason काफी सारी drinks या items choose कर सकता है। पूरा inventory system है।\n\nअब अगर इसको realistically animate करना है, तो सिर्फ front bottle से काम नहीं चलेगा। फ्रिज के पीछे से भी सामान निकालना पड़ेगा, चीजें adjust करके। जिसके लिए या तो आधा फ्रिज खाली हो, और अगर नहीं है तो फिर real life की तरह सामान बाहर निकालकर अपनी drink निकालनी पड़ेगी। और अब एक चीज फ्रिज से गायब है, तो उसकी खाली जगह को भरने के लिए चीजें दोबारा adjust करनी पड़ेंगी, जो कि काफी complex है। इसलिए GTA 6 के gameplay में भी अंदर से कोई bottle गायब नहीं हुई, भले ही Jason के हाथ में आ गई हो।","contentUrl":"https://iidea.co.in/assets/videos/media/gta-6-fridge-scene.mp4"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://iidea.co.in/"},{"@type":"ListItem","position":2,"name":"Media","item":"https://iidea.co.in/media.html"},{"@type":"ListItem","position":3,"name":"GTA 6's Fridge Scene: Game Design Choices with Sanchit Sharma","item":"https://iidea.co.in/media-gta-6-fridge-scene.html"}]}]}</script>
+</head>
+
+<body class="game-mode page-media page-article" data-barba="wrapper">
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <my-header></my-header>
+
+    <main id="main-content" data-barba="container" data-barba-namespace="article" data-post="gta-6-fridge-scene-game-design">
+
+        <!-- Scroll-reactive ambient canvas (mediaPage.js, calm variant) -->
+        <canvas class="media-bg-canvas" aria-hidden="true"></canvas>
+
+        <!-- Reading progress -->
+        <div class="ma-progress" aria-hidden="true"></div>
+
+        <article class="ma-article" data-reveal-skip>
+
+            <div class="ma-top">
+                <a class="ma-back" href="media.html">
+                    <span class="ma-back-ring" aria-hidden="true">←</span>
+                    <span>GO BACK</span>
+                </a>
+            </div>
+
+            <!-- Hero media: image / video facade, injected per-post -->
+            <div class="ma-hero-frame">
+                <div id="ma-hero-media"><video class="ma-yt-iframe ma-local-video" controls playsinline preload="none" poster="assets/images/media/gta-6-design-choices-logo-v2.webp" aria-label="GTA 6&#39;s Fridge Scene: Game Design Choices with Sanchit Sharma">
+                <source src="assets/videos/media/gta-6-fridge-scene.mp4" type="video/mp4">
+                <track kind="captions" src="assets/videos/media/gta-6-fridge-scene.vtt" srclang="hi" label="Hindi / Hinglish">
+                <a href="https://www.instagram.com/reel/Dc3DmTtBgho/">Watch on Instagram</a>
+            </video></div>
+            </div>
+
+            <header class="ma-head">
+                <div id="ma-meta"><span class="mt-cat mt-cat--craft">DESIGN CRAFT</span>
+            <span class="ma-meta-author"><span class="m-avatar m-avatar--mono" style="width:24px;height:24px" aria-hidden="true">S</span><span>SANCHIT SHARMA</span></span>
+            <span class="mt-date">04 SEP 2026</span><span class="mt-dur">1:04 WATCH</span></div>
+                <h1 id="ma-title">GTA 6&#x27;s Fridge Scene: Game Design Choices with Sanchit Sharma</h1>
+            </header>
+
+            <div class="ma-layout">
+                <div class="ma-main">
+                    <div class="ma-body" id="ma-body"><p>Why does picking a drink from a fridge become a game design problem? In this iIDEA collaboration, Sanchit Sharma examines the interaction shown in GTA 6 and compares it with more constrained, animated interactions in other games.</p><p>His explanation focuses on choosing between multiple items, reaching past objects, moving them aside and handling the space left behind. The clip presents the creator&#x27;s interpretation of the scene, rather than an official explanation from Rockstar.</p><p><a href="https://www.instagram.com/reel/Dc3DmTtBgho/" target="_blank" rel="noopener noreferrer">Watch the original on Instagram ↗</a> · <a href="https://www.instagram.com/iidea_college/" target="_blank" rel="noopener noreferrer">Follow iIDEA on Instagram ↗</a></p><h2>What this clip explores</h2><ul><li>An apparently small interaction can involve inventory rules, animation and many object states.</li><li>Consider what happens when a player can choose an item behind other items, rather than only the front object.</li><li>Use gameplay observations to ask design questions and study trade-offs.</li></ul><h2>English transcript translation</h2><p>Translated from the Hindi/Hinglish speech. Punctuation and names have been normalised for readability. The speaker&#x27;s opinions are preserved.</p><p>Do you also wonder why this fridge scene in GTA 6 is not animated like Uncharted? Rockstar is not lazy. The problem itself is so complex that, according to the speaker, no game has solved it so far.</p><p>Welcome to iIDEA College Presents: 30 Days, 30 Gamedev Insights. In games where you take things out of a fridge, you generally take the items at the front. That is why fridges in games are almost empty. But the fridges in our homes are not like that.</p><p>The fridge in GTA 6 resembles how we store things. Jason can choose from several drinks or items; there is an inventory system. To animate that realistically, dealing with the front bottle alone would not be enough. You would also have to reach items at the back by adjusting the things in front.</p><p>Either the fridge would have to be half empty, or, as in real life, you would have to take other things out to get your drink. Once an item is gone, the remaining items would have to be adjusted again to fill the empty space. That is quite complex. In the GTA 6 gameplay shown, a bottle did not disappear from inside the fridge even though one appeared in Jason&#x27;s hand.</p><details class="ma-transcript"><summary>Read the Hindi/Hinglish transcript</summary><div lang="hi"><p>क्या तुम्हें भी लगता है कि GTA 6 का ये फ्रिज वाला सीन Uncharted जैसा animated क्यों नहीं है? Rockstar आलसी नहीं है, but ये problem ही इतनी complex है कि आज तक किसी game ने इसे solve नहीं किया है। Welcome to iIDEA College Presents: 30 Days, 30 Gamedev Insights.</p><p>आज तक जितने भी games में तुमने फ्रिज में से चीजें निकाली हैं, उनमें से बस वो front वाली चीजें ही निकलेंगी जो सामने हैं। और इसलिए games में fridge almost खाली होते हैं। But घरों के fridge ऐसे नहीं होते, और GTA 6 का fridge resemble करता है जैसे हम लोग fridge में सामान रखते हैं। Jason काफी सारी drinks या items choose कर सकता है। पूरा inventory system है।</p><p>अब अगर इसको realistically animate करना है, तो सिर्फ front bottle से काम नहीं चलेगा। फ्रिज के पीछे से भी सामान निकालना पड़ेगा, चीजें adjust करके। जिसके लिए या तो आधा फ्रिज खाली हो, और अगर नहीं है तो फिर real life की तरह सामान बाहर निकालकर अपनी drink निकालनी पड़ेगी। और अब एक चीज फ्रिज से गायब है, तो उसकी खाली जगह को भरने के लिए चीजें दोबारा adjust करनी पड़ेंगी, जो कि काफी complex है। इसलिए GTA 6 के gameplay में भी अंदर से कोई bottle गायब नहीं हुई, भले ही Jason के हाथ में आ गई हो।</p></div></details><p><a href="programs.html">Explore game design programmes at iIDEA</a>.</p></div>
+                    <div class="ma-author-card" id="ma-author"><div class="ma-author-photo"><span class="m-avatar m-avatar--mono" style="width:84px;height:84px" aria-hidden="true">S</span></div>
+            <div class="ma-author-info">
+                <span class="ma-author-label">FEATURED CREATOR</span>
+                <h3>Sanchit Sharma</h3>
+                <span class="ma-author-role">GAME DEVELOPMENT CREATOR</span>
+                <p>Creator behind sanchit.gamedev. This game development insight was published in collaboration with iIDEA.</p>
+                <div class="ma-author-links">
+                    <a href="https://www.instagram.com/sanchit.gamedev/" target="_blank" rel="noopener noreferrer">VIEW CREATOR →</a>
+                    <a href="https://www.instagram.com/iidea_college/" target="_blank" rel="noopener noreferrer">iIDEA ON INSTAGRAM ↗</a>
+                </div>
+            </div></div>
+                </div>
+                <aside class="ma-side" id="ma-side" aria-label="Recent posts"><div class="ma-side-inner">
+                <div class="ma-side-label">RECENT POSTS</div>
+                <a class="ma-side-row" href="media-wolverine-review-talk.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/wolverine-review-talk-logo-v2.webp" alt="Wolverine gameplay beside the headline Wolverine Review Talk and the official iIDEA logo" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">INDUSTRY</span>
+                            <span class="ma-side-title">Wolverine Review Talk: Gamers ECG's Creator Commentary</span>
+                            <span class="mt-date">12 SEP 2026</span>
+                        </div>
+                    </a><a class="ma-side-row" href="media-f1-25-giveaway.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/f1-25-community-giveaway-logo-v2.webp" alt="Gamonomix and racing gameplay beside F1 25 Community Giveaway and Archived Campaign" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">ARCHIVED CAMPAIGN</span>
+                            <span class="ma-side-title">iIDEA and Gamonomix: F1 25 Community Giveaway Archive</span>
+                            <span class="mt-date">04 SEP 2026</span>
+                        </div>
+                    </a><a class="ma-side-row" href="media-beyond-the-game.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/beyond-the-game-logo-v2.webp" alt="iIDEA instructors beside the Beyond the Game series trailer title" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">INDUSTRY</span>
+                            <span class="ma-side-title">Beyond the Game: iIDEA's Gaming Industry Podcast Trailer</span>
+                            <span class="mt-date">01 SEP 2026</span>
+                        </div>
+                    </a><a class="ma-side-row" href="media-learn-game-development.html">
+                        <div class="ma-side-thumb"><div class="mt-thumb">
+                <img src="assets/images/media/learn-to-build-games-logo-v2.webp" alt="Gamonomix with gameplay beside the headline Learn to Build Games" width="1280" height="720" loading="lazy" decoding="async">
+            </div></div>
+                        <div class="ma-side-txt">
+                            <span class="ma-side-cat">CAREER GUIDANCE</span>
+                            <span class="ma-side-title">Learning Game Development at iIDEA: Gamonomix's Introduction</span>
+                            <span class="mt-date">19 AUG 2026</span>
+                        </div>
+                    </a>
+            </div></aside>
+            </div>
+
+            <section class="ma-more-section" aria-label="More from iIDEA Media" data-reveal-skip>
+                <div class="ma-more-label">MORE TRANSMISSIONS</div>
+                <div id="ma-more"><a class="ma-more-card" href="media-wolverine-review-talk.html">
+                    <div class="mt-thumb">
+                <img src="assets/images/media/wolverine-review-talk-logo-v2.webp" alt="Wolverine gameplay beside the headline Wolverine Review Talk and the official iIDEA logo" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+                    <div>
+                        <span class="mt-cat mt-cat--industry">INDUSTRY</span>
+                        <h4>Wolverine Review Talk: Gamers ECG's Creator Commentary</h4>
+                        <span class="mt-date">12 SEP 2026</span>
+                    </div>
+                </a><a class="ma-more-card" href="media-f1-25-giveaway.html">
+                    <div class="mt-thumb">
+                <img src="assets/images/media/f1-25-community-giveaway-logo-v2.webp" alt="Gamonomix and racing gameplay beside F1 25 Community Giveaway and Archived Campaign" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+                    <div>
+                        <span class="mt-cat mt-cat--news">ARCHIVED CAMPAIGN</span>
+                        <h4>iIDEA and Gamonomix: F1 25 Community Giveaway Archive</h4>
+                        <span class="mt-date">04 SEP 2026</span>
+                    </div>
+                </a><a class="ma-more-card" href="media-beyond-the-game.html">
+                    <div class="mt-thumb">
+                <img src="assets/images/media/beyond-the-game-logo-v2.webp" alt="iIDEA instructors beside the Beyond the Game series trailer title" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+                    <div>
+                        <span class="mt-cat mt-cat--industry">INDUSTRY</span>
+                        <h4>Beyond the Game: iIDEA's Gaming Industry Podcast Trailer</h4>
+                        <span class="mt-date">01 SEP 2026</span>
+                    </div>
+                </a></div>
+            </section>
+
+        </article>
+
+    </main>
+
+    <my-footer></my-footer>
+
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>iIDEA | Game Development Institute, Indore, India</title>
+    <meta name="description" content="India's first world-class game development institute. B.Sc. & B.Des. in Game Design, Professional Diploma of 1.5 years. AAA studio faculty, real studio DNA. Apply for the 2026 cohort in Indore.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://iidea.co.in/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="iIDEA | Game Development Institute, Indore">
+    <meta property="og:description" content="India's first world-class game development institute. B.Sc. & B.Des. in Game Design, Professional Diploma of 1.5 years. AAA studio faculty, real studio DNA.">
+    <meta property="og:image" content="https://iidea.co.in/assets/images/iidea_main_banner.jpeg">
+    <meta property="og:url" content="https://iidea.co.in/">
+    <meta property="og:site_name" content="iIDEA">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="iIDEA | Game Development Institute, Indore">
+    <meta name="twitter:description" content="India's first world-class game development institute. AAA studio faculty, real studio DNA.">
+    <meta name="twitter:image" content="https://iidea.co.in/assets/images/iidea_main_banner.jpeg">
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Icons & Theme -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="apple-touch-icon" href="assets/images/idea_logo_black_svg_1.svg">
+    <meta name="theme-color" content="#4361ee">
+    <meta name="msapplication-TileColor" content="#4361ee">
+
+    <!-- Fonts: preconnect before CSS loads -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+
+    <!-- Libraries (deferred — fetched in parallel, executed in order after DOM parse) -->
+    <!-- three.js only needed on contact.html (globe) — not loaded here -->
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "iIDEA | International Institute of Design & Entertainment Arts",
+      "alternateName": "iIDEA",
+      "url": "https://iidea.co.in",
+      "logo": "https://iidea.co.in/assets/images/idea_logo_black_svg_1.svg",
+      "image": "https://iidea.co.in/assets/images/iidea_main_banner.jpeg",
+      "description": "India's first world-class game development institute, offering B.Sc. and B.Des. in Game Design, and Professional Diploma of 1.5 years in Creative Technology, Visual Communication, and Digital Content & Media.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Indore",
+        "addressRegion": "Madhya Pradesh",
+        "addressCountry": "IN"
+      },
+      "email": "contact@iidea.co.in",
+      "telephone": "+91-626-0000-646",
+      "foundingDate": "2025",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Game Design Programmes",
+        "itemListElement": [
+          {"@type": "Course", "name": "Bachelor of Science in Game Design", "timeRequired": "P3Y"},
+          {"@type": "Course", "name": "Bachelor of Design in Game Design", "timeRequired": "P4Y"},
+          {"@type": "Course", "name": "Professional Certification: Creative Technology", "timeRequired": "P1Y"},
+          {"@type": "Course", "name": "Professional Certification: Visual Communication", "timeRequired": "P1Y"},
+          {"@type": "Course", "name": "Professional Certification: Digital Content & Media", "timeRequired": "P1Y"}
+        ]
+      }
+    }
+    </script>
+</head>
+
+<body class="game-mode" data-barba="wrapper">
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <my-header></my-header>
+
+    <!-- Main Content for Barba -->
+    <main id="main-content" data-barba="container" data-barba-namespace="home">
+
+        <!-- ════════════════════════════════════════════════════════
+             PHANTOM GRID — Home hero
+             Futuristic scroll experience:
+             · Perspective grid with vanishing-point lines
+             · Birds flock in the sky — mouse kills them (kill counter)
+             · Scene text breathes through the mountain (onMidFrame)
+             · Side panels reveal institute content on scroll
+             ════════════════════════════════════════════════════════ -->
+        <section class="hero hg-hero" data-reveal-skip>
+
+            <!-- Sticky viewport — pinned while 280vh section scrolls -->
+            <div class="hg-sticky">
+
+                <!-- z=0: Parallax world canvas (homeCanvas.js) -->
+                <canvas id="hero-canvas" class="hg-canvas" aria-hidden="true">Your browser does not support canvas.</canvas>
+                <!-- z=1: Grid canvas — injected by PhantomGridEngine -->
+                <!-- z=2: Bird canvas — injected by PhantomGridEngine -->
+
+                <!-- ── HUD: top-left — coordinates ── -->
+                <div class="hg-hud hg-hud--tl" aria-hidden="true">
+                    <span class="hg-hud-label">LOC</span>
+                    <span class="hg-hud-val" id="hud-coord">22.7196°N / 75.8577°E</span>
+                </div>
+
+                <!-- ── HUD: top-right — kill counter ── -->
+                <div class="hg-hud hg-hud--tr" aria-hidden="true">
+                    <span class="hg-hud-label">TARGETS</span>
+                    <span class="hg-hud-kills" id="hud-kills">000</span>
+                    <span class="hg-hud-kills-tip">hover birds</span>
+                </div>
+
+                <!-- ── HUD: bottom-left — system status ── -->
+                <div class="hg-hud hg-hud--bl" aria-hidden="true">
+                    <span class="hg-hud-dot"></span>
+                    <span class="hg-hud-val">SYS: ONLINE</span>
+                </div>
+
+                <!-- ── HUD: bottom-right — branding ── -->
+                <div class="hg-hud hg-hud--br" aria-hidden="true">
+                    <span class="hg-hud-label">iIDEA SYSTEM</span>
+                    <span class="hg-hud-val">v1.0.0</span>
+                </div>
+
+                <!-- ── Phase 3 CTA Action Button ── -->
+                <div class="hg-phase3-action" aria-hidden="true">
+                    <button class="hg-phase3-btn" data-apply-trigger>
+                        <span>APPLY NOW</span>
+                        <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- ── Phase 0 CTA — on screen at rest, under the canvas headline ──
+                     Three layers on purpose: the outer .hg-phase0-action is GSAP-owned
+                     (scroll exit; top/left set by homeGame._positionCTA), the middle
+                     .hg-phase0-intro runs the CSS load intro, and the button keeps its
+                     own hover transform. One element cannot carry all three writers. -->
+                <div class="hg-phase0-action">
+                    <div class="hg-phase0-intro">
+                        <button class="hg-phase3-btn hg-phase0-btn" data-apply-trigger>
+                            <span>APPLY NOW</span>
+                            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── Left content panel ── -->
+                <div class="hg-panel hg-panel--left" aria-label="Hero content">
+                    <!-- Visually-hidden H1 for SEO & screen readers — canvas renders the visual headline -->
+                    <h1 class="visually-hidden">iIDEA: India's First World-Class Game Development Institute, Indore</h1>
+                    <div class="hg-eyebrow">INDORE · INDIA · EST. 2025</div>
+                    <p class="hg-sub">India's first AAA and mobile game design institute where international trainers teach industry standard workflows.<br>Built by Veterans for future designers.</p>
+                    <div class="hg-actions">
+                        <button class="hg-cta-primary" data-apply-trigger>Apply Now →</button>
+                        <a href="about.html" class="hg-cta-secondary">Our Story</a>
+                    </div>
+                </div>
+
+                <!-- ── Right stats panel ── -->
+                <div class="hg-panel hg-panel--right" aria-label="Key figures">
+                    <div class="hg-stat">
+                        <span class="hg-stat-n">8</span>
+                        <span class="hg-stat-l">World-Class<br>Instructors</span>
+                    </div>
+                    <div class="hg-stat">
+                        <span class="hg-stat-n">4</span>
+                        <span class="hg-stat-l">Countries<br>Represented</span>
+                    </div>
+                    <div class="hg-stat">
+                        <span class="hg-stat-n">10+</span>
+                        <span class="hg-stat-l">AAA Titles<br>Worked On</span>
+                    </div>
+                    <div class="hg-stat">
+                        <span class="hg-stat-n">50+</span>
+                        <span class="hg-stat-l">Years Combined<br>Experience</span>
+                    </div>
+                </div>
+
+                <!-- Scroll hint -->
+                <div class="page-hero-scroll-hint" aria-hidden="true" style="opacity:0;visibility:hidden">
+                    <div class="page-hero-scroll-line"></div>
+                    <span>SCROLL TO EXPLORE</span>
+                </div>
+
+            </div><!-- /.hg-sticky -->
+
+        </section>
+
+    </main>
+
+    <my-footer></my-footer>
+
+    <!-- Scripts (deferred — execute in order after DOM is parsed) -->
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+
+</html>

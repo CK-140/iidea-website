@@ -1,0 +1,14 @@
+# Local files and working materials
+.*
+!.gitignore
+!.htaccess
+*.log
+*.zip
+*.tgz
+*.tar.gz
+*.psd
+*.docx
+*-print.pdf
+/dev_tools/
+/_to_delete/
+/node_modules/

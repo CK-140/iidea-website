@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About iIDEA | World-Class Game Development Institute, Indore</title>
+    <meta name="description" content="iIDEA was built for people who don't want to admire games from the outside. AAA faculty, studio-grade curriculum, Indore's premier game development institute since 2025.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://iidea.co.in/about.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About iIDEA | Game Dev Institute, Indore">
+    <meta property="og:description" content="Built for people who don't want to admire games from the outside. AAA faculty, studio-grade curriculum.">
+    <meta property="og:image" content="https://iidea.co.in/assets/images/iidea_main_banner.jpeg">
+    <meta property="og:url" content="https://iidea.co.in/about.html">
+    <meta property="og:site_name" content="iIDEA">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About iIDEA | Game Dev Institute, Indore">
+    <meta name="twitter:description" content="Built for people who don't want to admire games from the outside. AAA faculty, studio-grade curriculum.">
+    <meta name="twitter:image" content="https://iidea.co.in/assets/images/iidea_main_banner.jpeg">
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Icons & Theme -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="apple-touch-icon" href="assets/images/idea_logo_black_svg_1.svg">
+    <meta name="theme-color" content="#4361ee">
+    <meta name="msapplication-TileColor" content="#4361ee">
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About iIDEA",
+      "url": "https://iidea.co.in/about.html",
+      "description": "Learn about iIDEA's mission, faculty, and programs. India's first world-class game development institute, Indore.",
+      "mainEntity": {
+        "@type": "EducationalOrganization",
+        "name": "iIDEA",
+        "url": "https://iidea.co.in",
+        "description": "India's first world-class game development institute",
+        "foundingDate": "2025",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Indore",
+          "addressRegion": "Madhya Pradesh",
+          "addressCountry": "IN"
+        }
+      }
+    }
+    </script>
+</head>
+
+<body class="game-mode" data-barba="wrapper">
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <my-header></my-header>
+
+    <main id="main-content" data-barba="container" data-barba-namespace="about">
+
+        <!-- Masters tooltip card lives outside all sections so CSS transforms don't break position:fixed -->
+        <div class="ab-masters__card" id="ab-masters-card" role="tooltip" aria-live="polite">
+            <div class="ab-masters__card-header">
+                <img class="ab-masters__card-photo" src="" alt="" style="display:none;">
+                <div class="ab-masters__card-meta">
+                    <span class="ab-masters__card-flag"></span>
+                    <div class="ab-masters__card-name"></div>
+                    <div class="ab-masters__card-role"></div>
+                </div>
+            </div>
+            <div class="ab-masters__card-sep"></div>
+            <ul class="ab-masters__card-games"></ul>
+            <a href="instructors.html" class="ab-masters__card-link">View Profile &#8594;</a>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 1 — HERO: BUILD WORLDS
+             Wrap: position:sticky   Card: receives scale transform
+             ═══════════════════════════════════════════════════════ -->
+        <div class="ab-stack-wrap" style="--si:11">
+            <div class="ab-stack-card">
+                <section class="ab-hero" data-reveal-skip>
+                    <canvas class="ab-hero__canvas" id="ab-hero-canvas" aria-hidden="true"></canvas>
+                    <div class="ab-hud" aria-hidden="true">
+                        <div class="ab-hud-tl">
+                            <span class="ab-hud-label">&#9672; IIDEA INSTITUTE // MISSION BRIEF</span>
+                            <span class="ab-hud-status">
+                                <span class="ab-hud-blink">&#9679;</span> ACCEPTING APPLICATIONS
+                            </span>
+                            <span class="ab-hud-sub">INDORE, INDIA // INAUGURAL 2025 COHORT</span>
+                        </div>
+                        <div class="ab-hud-tr">
+                            <span class="ab-hud-coord">22&#176;42&#8217;N &middot; 75&#176;50&#8217;E</span>
+                            <span class="ab-hud-version">PIPELINE v1.0 // STABLE</span>
+                        </div>
+                        <div class="ab-hud-bl">
+                            <div class="ab-hud-card">
+                                <div class="ab-hud-card-header">
+                                    <span class="ab-hud-card-title">// TELEMETRY_A: METRICS</span>
+                                </div>
+                                <div class="ab-hud-bar-wrap">
+                                    <div class="ab-hud-bar-header">
+                                        <span class="ab-hud-bar-label">AAA FACULTY</span>
+                                        <span class="ab-hud-bar-val">92%</span>
+                                    </div>
+                                    <div class="ab-hud-bar-track"><div class="ab-hud-bar-fill" data-fill="92"></div></div>
+                                </div>
+                                <div class="ab-hud-bar-wrap">
+                                    <div class="ab-hud-bar-header">
+                                        <span class="ab-hud-bar-label">STUDENT PLACEMENT</span>
+                                        <span class="ab-hud-bar-val">88%</span>
+                                    </div>
+                                    <div class="ab-hud-bar-track"><div class="ab-hud-bar-fill" data-fill="88"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ab-hud-br">
+                            <div class="ab-hud-card">
+                                <div class="ab-hud-card-header">
+                                    <span class="ab-hud-card-title">// TELEMETRY_B: STANDARDS</span>
+                                </div>
+                                <div class="ab-hud-bar-wrap">
+                                    <div class="ab-hud-bar-header">
+                                        <span class="ab-hud-bar-label">CURRICULUM QUALITY</span>
+                                        <span class="ab-hud-bar-val">100%</span>
+                                    </div>
+                                    <div class="ab-hud-bar-track"><div class="ab-hud-bar-fill" data-fill="100"></div></div>
+                                </div>
+                                <div class="ab-hud-bar-wrap">
+                                    <div class="ab-hud-bar-header">
+                                        <span class="ab-hud-bar-label">STUDIO READINESS</span>
+                                        <span class="ab-hud-bar-val">100%</span>
+                                    </div>
+                                    <div class="ab-hud-bar-track"><div class="ab-hud-bar-fill" data-fill="100"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ab-corner ab-corner--tl" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--tr" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--bl" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--br" aria-hidden="true"></div>
+                    <div class="ab-skill-cluster" aria-hidden="true">
+                        <span class="ab-skill-chip">GAME DESIGN</span>
+                        <span class="ab-skill-chip">3D ART &amp; VFX</span>
+                        <span class="ab-skill-chip">PROGRAMMING</span>
+                        <span class="ab-skill-chip">NARRATIVE</span>
+                        <span class="ab-skill-chip">AUDIO DESIGN</span>
+                    </div>
+                    <div class="ab-hero__content">
+                        <span class="ab-tag">// ABOUT IIDEA</span>
+                        <h1 class="ab-hero__title">
+                            <span class="ab-hero__title-line"><span class="ab-hero__title-inner">BUILD</span></span>
+                            <span class="ab-hero__title-line"><span class="ab-hero__title-inner ab-accent">WORLDS</span></span>
+                        </h1>
+                        <p class="ab-hero__sub">Built by International Industry Veterans.<br>Foreign AAA faculty. Studio-grade curriculum.</p>
+                        <a href="admissions.html" class="ab-hero__cta">
+                            <span>Apply Now</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="page-hero-scroll-hint" aria-hidden="true">
+                        <div class="page-hero-scroll-line"></div>
+                        <span>&#8595; SCROLL TO EXPLORE</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 2 — METRICS: THE NUMBERS
+             ═══════════════════════════════════════════════════════ -->
+        <div class="ab-stack-wrap" style="--si:12">
+            <div class="ab-stack-card">
+                <section class="ab-metrics" data-reveal-skip>
+                    <canvas class="ab-metrics__canvas" aria-hidden="true"></canvas>
+                    <div class="ab-metrics__inner">
+                        <div class="ab-metrics__db-header">
+                            <div class="ab-metrics__db-inner">
+                                <span class="ab-metrics__db-tag">&#9672; INSTITUTE METRICS</span>
+                                <span class="ab-metrics__db-title">The Numbers</span>
+                                <span class="ab-metrics__db-meta">04 RECORDS &middot; ACTIVE SESSION &middot; iIDEA PIPELINE v1.0</span>
+                            </div>
+                            <div class="ab-metrics__db-line"></div>
+                        </div>
+                        <div class="ab-metrics__rows">
+                            <div class="ab-metric-row" data-value="8" data-fill="65">
+                                <span class="ab-metric__index">01</span>
+                                <span class="ab-metric__label">World-Class Instructors</span>
+                                <div class="ab-metric__bar-wrap"><div class="ab-metric__bar-track"><div class="ab-metric__bar-fill"></div></div></div>
+                                <span class="ab-metric__value"><span class="ab-metric__count">0</span></span>
+                            </div>
+                            <div class="ab-metric-row" data-value="4" data-fill="32">
+                                <span class="ab-metric__index">02</span>
+                                <span class="ab-metric__label">Countries Represented</span>
+                                <div class="ab-metric__bar-wrap"><div class="ab-metric__bar-track"><div class="ab-metric__bar-fill"></div></div></div>
+                                <span class="ab-metric__value"><span class="ab-metric__count">0</span></span>
+                            </div>
+                            <div class="ab-metric-row" data-value="10" data-fill="55">
+                                <span class="ab-metric__index">03</span>
+                                <span class="ab-metric__label">AAA Titles Worked On</span>
+                                <div class="ab-metric__bar-wrap"><div class="ab-metric__bar-track"><div class="ab-metric__bar-fill"></div></div></div>
+                                <span class="ab-metric__value"><span class="ab-metric__count">0</span><span class="ab-metric__value-suffix">+</span></span>
+                            </div>
+                            <div class="ab-metric-row" data-value="50" data-fill="100">
+                                <span class="ab-metric__index">04</span>
+                                <span class="ab-metric__label">Combined Years of Experience</span>
+                                <div class="ab-metric__bar-wrap"><div class="ab-metric__bar-track"><div class="ab-metric__bar-fill"></div></div></div>
+                                <span class="ab-metric__value"><span class="ab-metric__count">0</span><span class="ab-metric__value-suffix">yrs</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 3 — MASTERS: THE CONSTELLATION
+             ═══════════════════════════════════════════════════════ -->
+        <div class="ab-stack-wrap" style="--si:13">
+            <div class="ab-stack-card">
+                <section class="ab-masters" data-reveal-skip>
+                    <canvas class="ab-masters__canvas" id="ab-masters-canvas"></canvas>
+                    <div class="ab-masters__overlay">
+                        <span class="ab-tag">&#9672; THE MASTERS</span>
+                        <h2 class="ab-masters__title">They built<br>your favorite games.</h2>
+                        <p class="ab-masters__sub">Now they are building the next generation of creators. Hover the stars to meet them.</p>
+                        <a href="instructors.html" class="ab-masters__link">Explore All Faculty &#8594;</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 4 — PATHS: FIND YOUR PATH
+             ═══════════════════════════════════════════════════════ -->
+        <div class="ab-stack-wrap" style="--si:14">
+            <div class="ab-stack-card">
+                <section class="ab-paths" data-reveal-skip>
+                    <div class="ab-paths__header">
+                        <span class="ab-tag">&#9672; SELECT YOUR PATH</span>
+                        <h2 class="ab-paths__title">Which one are you?</h2>
+                        <span class="ab-paths__meta">04 PROFILES &middot; CLICK ANY CARD TO EXPLORE</span>
+                    </div>
+                    <div class="ab-paths__grid">
+                        <article class="ab-path-card" data-persona="student">
+                            <div class="ab-path-card__content">
+                                <div class="ab-path-card__index">01</div>
+                                <svg class="ab-path-card__icon" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 6L4 15l18 9 18-9-18-9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15v10M40 15l-8 4v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 19v8a10 10 0 0020 0v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                                <div class="ab-path-card__persona">The Student</div>
+                                <h3 class="ab-path-card__heading">Turn your passion into a profession.</h3>
+                                <p class="ab-path-card__hook">From first-year curiosity to studio-ready skills.</p>
+                                <span class="ab-path-card__trigger">Click to explore &#8594;</span>
+                            </div>
+                            <div class="ab-path-card__panel" aria-hidden="true">
+                                <button class="ab-path-card__panel-close" aria-label="Close">&times;</button>
+                                <div class="ab-path-card__panel-persona">The Student</div>
+                                <h3 class="ab-path-card__panel-title">Built for Students</h3>
+                                <ul class="ab-path-card__panel-list">
+                                    <li>Learn from professionals who shipped real AAA games</li>
+                                    <li>Structured curriculum from concept to shipped product</li>
+                                    <li>Portfolio-first approach: real projects from day one</li>
+                                    <li>Network with peers who share your exact drive</li>
+                                </ul>
+                                <button class="ab-path-card__panel-cta" data-apply-trigger>Apply Now</button>
+                            </div>
+                        </article>
+                        <article class="ab-path-card" data-persona="switcher">
+                            <div class="ab-path-card__content">
+                                <div class="ab-path-card__index">02</div>
+                                <svg class="ab-path-card__icon" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M8 22h28M28 14l8 8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="22" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
+                                <div class="ab-path-card__persona">The Career Switcher</div>
+                                <h3 class="ab-path-card__heading">It's not too late. It's exactly the right time.</h3>
+                                <p class="ab-path-card__hook">From any career to game developer in 12 months.</p>
+                                <span class="ab-path-card__trigger">Click to explore &#8594;</span>
+                            </div>
+                            <div class="ab-path-card__panel" aria-hidden="true">
+                                <button class="ab-path-card__panel-close" aria-label="Close">&times;</button>
+                                <div class="ab-path-card__panel-persona">The Career Switcher</div>
+                                <h3 class="ab-path-card__panel-title">Built for Career Switchers</h3>
+                                <ul class="ab-path-card__panel-list">
+                                    <li>Intensive 12-month fast-track for working adults</li>
+                                    <li>Your existing skills in design, code and writing are assets</li>
+                                    <li>Evening &amp; weekend scheduling options available</li>
+                                    <li>Mentorship from people who made the exact same switch</li>
+                                </ul>
+                                <button class="ab-path-card__panel-cta" data-apply-trigger>Apply Now</button>
+                            </div>
+                        </article>
+                        <article class="ab-path-card" data-persona="gamer">
+                            <div class="ab-path-card__content">
+                                <div class="ab-path-card__index">03</div>
+                                <svg class="ab-path-card__icon" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="6" y="14" width="32" height="18" rx="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 20v6M11 23h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="21" r="1.5" fill="currentColor"/><circle cx="34" cy="25" r="1.5" fill="currentColor"/></svg>
+                                <div class="ab-path-card__persona">The Gamer</div>
+                                <h3 class="ab-path-card__heading">You already speak the language.</h3>
+                                <p class="ab-path-card__hook">Your 10,000 hours of play are your unfair advantage.</p>
+                                <span class="ab-path-card__trigger">Click to explore &#8594;</span>
+                            </div>
+                            <div class="ab-path-card__panel" aria-hidden="true">
+                                <button class="ab-path-card__panel-close" aria-label="Close">&times;</button>
+                                <div class="ab-path-card__panel-persona">The Gamer</div>
+                                <h3 class="ab-path-card__panel-title">Built for Gamers</h3>
+                                <ul class="ab-path-card__panel-list">
+                                    <li>Deep design theory behind games you've already mastered</li>
+                                    <li>Understand why your favorite mechanics feel the way they do</li>
+                                    <li>Translate your critical player eye into systems thinking</li>
+                                    <li>Join a cohort of people who understand every reference you make</li>
+                                </ul>
+                                <button class="ab-path-card__panel-cta" data-apply-trigger>Apply Now</button>
+                            </div>
+                        </article>
+                        <article class="ab-path-card" data-persona="creator">
+                            <div class="ab-path-card__content">
+                                <div class="ab-path-card__index">04</div>
+                                <svg class="ab-path-card__icon" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="14" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M22 8V6M22 22v2M16 14H14M30 14h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 36c4-4 8-14 14-14s10 10 14 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                                <div class="ab-path-card__persona">The Creator</div>
+                                <h3 class="ab-path-card__heading">Your instincts are your curriculum.</h3>
+                                <p class="ab-path-card__hook">Art. Code. Story. Sound. Games need all of it.</p>
+                                <span class="ab-path-card__trigger">Click to explore &#8594;</span>
+                            </div>
+                            <div class="ab-path-card__panel" aria-hidden="true">
+                                <button class="ab-path-card__panel-close" aria-label="Close">&times;</button>
+                                <div class="ab-path-card__panel-persona">The Creator</div>
+                                <h3 class="ab-path-card__panel-title">Built for Creators</h3>
+                                <ul class="ab-path-card__panel-list">
+                                    <li>Multi-discipline tracks: art, narrative, audio, and code</li>
+                                    <li>Your creative background is the foundation, not a detour</li>
+                                    <li>Collaborate across disciplines like a real studio team</li>
+                                    <li>Ship a complete, playable project before you graduate</li>
+                                </ul>
+                                <button class="ab-path-card__panel-cta" data-apply-trigger>Apply Now</button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 5 — WHY IIDEA EXISTS
+             Standalone (not in ab-stack-wrap) — has its own
+             scroll-pin via initWhyIidea() + 600% scroll space.
+             ═══════════════════════════════════════════════════════ -->
+        <section class="wid-section" data-reveal-skip>
+            <div class="wid-scanlines" aria-hidden="true"></div>
+            <div class="wid-icon wid-icon-tl" data-icon="gamepad" aria-hidden="true"></div>
+            <div class="wid-icon wid-icon-tr" data-icon="terrain" aria-hidden="true"></div>
+            <div class="wid-icon wid-icon-bl" data-icon="pixels" aria-hidden="true"></div>
+            <div class="wid-icon wid-icon-br" data-icon="network" aria-hidden="true"></div>
+            <div class="wid-heading">
+                <span class="wid-word">WHY</span>
+                <span class="wid-word">IIDEA</span>
+                <span class="wid-word">EXISTS</span>
+            </div>
+            <div class="wid-text">
+                <p class="wid-line">Many people feel drawn to games, simulations, and interactive experiences.</p>
+                <p class="wid-line">Few know how to turn that interest into a serious path.</p>
+                <p class="wid-line">Some are told it's just entertainment. Some are told it's risky.</p>
+                <p class="wid-line">Some simply don't know where to begin.</p>
+                <p class="wid-line wid-line-hl">We built IIDEA for the people who don't want to admire from the outside anymore.</p>
+            </div>
+            <div class="wid-robot" aria-hidden="true"></div>
+            <div class="wid-hint" aria-hidden="true">
+                <span>SCROLL TO REVEAL</span>
+                <span class="wid-hint-arrow">&#8595;</span>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 5B — SOCIAL PROOF / TESTIMONIALS (HIDDEN TEMPORARILY)
+             ═══════════════════════════════════════════════════════ -->
+        <!--
+        <div class="ab-stack-wrap" style="--si:15">
+            <div class="ab-stack-card">
+                <section class="ab-testimonials" data-reveal-skip aria-labelledby="ab-test-heading">
+
+                    <canvas class="ab-testimonials__canvas" id="ab-test-canvas" aria-hidden="true"></canvas>
+
+                    <div class="ab-testimonials__scanlines" aria-hidden="true"></div>
+
+                    <div class="ab-corner ab-corner--tl" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--tr" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--bl" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--br" aria-hidden="true"></div>
+
+                    <div class="ab-testimonials__inner">
+                        <div class="ab-testimonials__db-header">
+                            <div class="ab-testimonials__db-inner">
+                                <span class="ab-testimonials__db-tag">&#9672; SIGNAL INTERCEPT // TESTIMONIALS</span>
+                                <h2 class="ab-testimonials__title" id="ab-test-heading">Voices from<br>the industry.</h2>
+                                <span class="ab-testimonials__meta">03 RECORDS &middot; VERIFIED SOURCES &middot; iIDEA PIPELINE v1.0</span>
+                            </div>
+                            <div class="ab-testimonials__db-line"></div>
+                        </div>
+
+                        <div class="ab-testimonials__grid">
+                            <blockquote class="ab-test-card">
+                                <div class="ab-test-card__index" aria-hidden="true">01</div>
+                                <div class="ab-test-card__status" aria-hidden="true">
+                                    <span class="ab-test-card__dot"></span>VERIFIED
+                                </div>
+                                <p class="ab-test-card__quote">&ldquo;India has the talent. What it has been missing is a curriculum built by people who have actually shipped at scale. iIDEA changes that equation.&rdquo;</p>
+                                <footer class="ab-test-card__footer">
+                                    <div class="ab-test-card__avatar" aria-hidden="true">RK</div>
+                                    <div>
+                                        <cite class="ab-test-card__name">Rahul K.</cite>
+                                        <span class="ab-test-card__role">Lead Designer &middot; AAA Studio, Pune</span>
+                                    </div>
+                                </footer>
+                            </blockquote>
+                            <blockquote class="ab-test-card">
+                                <div class="ab-test-card__index" aria-hidden="true">02</div>
+                                <div class="ab-test-card__status" aria-hidden="true">
+                                    <span class="ab-test-card__dot"></span>VERIFIED
+                                </div>
+                                <p class="ab-test-card__quote">&ldquo;The faculty roster alone is unlike anything I&rsquo;ve seen in Indian game education. These are people whose work I&rsquo;ve played and studied for years.&rdquo;</p>
+                                <footer class="ab-test-card__footer">
+                                    <div class="ab-test-card__avatar" aria-hidden="true">PS</div>
+                                    <div>
+                                        <cite class="ab-test-card__name">Priya S.</cite>
+                                        <span class="ab-test-card__role">Indie Developer &middot; 2026 Applicant</span>
+                                    </div>
+                                </footer>
+                            </blockquote>
+                            <blockquote class="ab-test-card">
+                                <div class="ab-test-card__index" aria-hidden="true">03</div>
+                                <div class="ab-test-card__status" aria-hidden="true">
+                                    <span class="ab-test-card__dot"></span>VERIFIED
+                                </div>
+                                <p class="ab-test-card__quote">&ldquo;Portfolio-first education is the only kind that works in games. Glad someone in India is finally doing it right.&rdquo;</p>
+                                <footer class="ab-test-card__footer">
+                                    <div class="ab-test-card__avatar" aria-hidden="true">AM</div>
+                                    <div>
+                                        <cite class="ab-test-card__name">Arjun M.</cite>
+                                        <span class="ab-test-card__role">Technical Artist &middot; Mobile Studio, Bangalore</span>
+                                    </div>
+                                </footer>
+                            </blockquote>
+                        </div>
+
+                        <div class="ab-testimonials__trust">
+                            <span class="ab-trust-badge">
+                                <span class="ab-trust-badge__dot" aria-hidden="true"></span>
+                                Advisory board includes veterans from EA, Ubisoft, Rockstar &amp; CD Projekt Red
+                            </span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        -->
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 6 — GATEWAY: SPACE WARP CTA
+             ═══════════════════════════════════════════════════════ -->
+        <div class="ab-stack-wrap" style="--si:16">
+            <div class="ab-stack-card">
+                <section class="ab-gateway" data-reveal-skip>
+                    <canvas class="ab-gateway__canvas" id="ab-gateway-canvas" aria-hidden="true"></canvas>
+                    <div class="ab-gateway__vignette" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--tl" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--tr" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--bl" aria-hidden="true"></div>
+                    <div class="ab-corner ab-corner--br" aria-hidden="true"></div>
+                    <div class="ab-gateway__content">
+                        <div class="ab-gateway__overline">&#9672; THE GATEWAY</div>
+                        <h2 class="ab-gateway__title">Your world<br>starts here.</h2>
+                        <p class="ab-gateway__sub">Applications are open. Limited seats for the inaugural cohort. Indore, India.</p>
+                        <div class="ab-gateway__actions">
+                            <button class="ab-gateway__cta-primary" data-apply-trigger>Apply Now</button>
+                            <a href="programs.html" class="ab-gateway__cta-secondary">Explore Programs</a>
+                        </div>
+                        <div class="ab-gateway__urgency">
+                            <span class="ab-gateway__urgency-dot"></span>
+                            Inaugural 2025 cohort &middot; Accepting Now
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    </main>
+
+    <my-footer></my-footer>
+
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+
+</html>

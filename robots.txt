@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iidea.co.in/sitemap.xml

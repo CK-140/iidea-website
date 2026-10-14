@@ -1,0 +1,72 @@
+# ── iIDEA caching & delivery rules ──────────────────────────────────────────
+# No directory browsing: every asset directory carries a blank noindex index.html
+# that mod_dir serves in place of a listing. This matters because assets/docs/ holds
+# the unlinked 7.2MB print build of the prospectus, and assets/images/ holds every
+# source asset. Deliberately NOT done with "Options -Indexes": that needs
+# AllowOverride Options, and on a host that withholds it Apache answers 500 on every
+# page rather than ignoring the line (measured locally on Apache 2.4.67 — with
+# AllowOverride FileInfo the whole site returned 500, "Options not allowed here").
+# The index.html approach needs no AllowOverride privilege and cannot fail that way.
+
+# HTML must always revalidate (users were seeing stale pages after deploys).
+# CSS/JS are cached long-term and busted via the ?v= query string on every
+# reference — bump the version in the HTML when assets change.
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # HTML: no caching — browsers revalidate on every visit
+    ExpiresByType text/html "access plus 0 seconds"
+
+    # Versioned assets: cache for 1 year (?v= busts on change)
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+
+    # Images & fonts: 1 month
+    ExpiresByType image/avif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+
+    # Prospectus and other documents: 1 month, same as imagery
+    ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(avif|webp|png|jpe?g|svg)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.pdf$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    Header set X-Content-Type-Options "nosniff"
+    # The <meta http-equiv="X-Frame-Options"> tags in the HTML are inert — this
+    # directive is what actually protects the site. Site uses no iframes.
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Correct MIME for AVIF on older Apache configs
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType font/woff2 .woff2
+    AddType application/pdf .pdf
+    AddType video/mp4 .mp4
+    AddType text/vtt .vtt
+</IfModule>
+
+# Custom 404
+ErrorDocument 404 /404.html

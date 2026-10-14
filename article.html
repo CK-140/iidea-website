@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Static media detail pages contain unique metadata and pre-rendered content.
+         mediaPage.js refreshes these values during Barba navigation. The generic
+         article template is noindex; use a static detail URL for shared links. -->
+    <title>Article | iIDEA Media</title>
+    <meta name="description"
+        content="Game design insights and career guidance from the instructors of iIDEA, India's first AAA game design institute in Indore.">
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="iIDEA Media">
+    <meta property="og:description"
+        content="News, podcast episodes and video from India's first AAA game design institute.">
+    <meta property="og:url" content="https://iidea.co.in/media.html">
+    <meta property="og:site_name" content="iIDEA">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Icons & Theme -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="apple-touch-icon" href="assets/images/idea_logo_black_svg_1.svg">
+    <meta name="theme-color" content="#4361ee">
+
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/media.css?v=20261015release1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+</head>
+
+<body class="game-mode page-media page-article" data-barba="wrapper">
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <my-header></my-header>
+
+    <main id="main-content" data-barba="container" data-barba-namespace="article">
+
+        <!-- Scroll-reactive ambient canvas (mediaPage.js, calm variant) -->
+        <canvas class="media-bg-canvas" aria-hidden="true"></canvas>
+
+        <!-- Reading progress -->
+        <div class="ma-progress" aria-hidden="true"></div>
+
+        <article class="ma-article" data-reveal-skip>
+
+            <div class="ma-top">
+                <a class="ma-back" href="media.html">
+                    <span class="ma-back-ring" aria-hidden="true">←</span>
+                    <span>GO BACK</span>
+                </a>
+            </div>
+
+            <!-- Hero media: image / video facade, injected per-post -->
+            <div class="ma-hero-frame">
+                <div id="ma-hero-media"></div>
+            </div>
+
+            <header class="ma-head">
+                <div id="ma-meta"></div>
+                <h1 id="ma-title"></h1>
+            </header>
+
+            <div class="ma-layout">
+                <div class="ma-main">
+                    <div class="ma-body" id="ma-body"><!-- Article HTML from mediaData.js --></div>
+                    <div class="ma-author-card" id="ma-author"><!-- Author block from MEDIA_AUTHORS --></div>
+                </div>
+                <aside class="ma-side" id="ma-side" aria-label="Recent posts">
+                    <!-- Sticky recent-posts rail (desktop), filled by mediaPage.js -->
+                </aside>
+            </div>
+
+            <section class="ma-more-section" aria-label="More from iIDEA Media" data-reveal-skip>
+                <div class="ma-more-label">MORE TRANSMISSIONS</div>
+                <div id="ma-more"></div>
+            </section>
+
+        </article>
+
+    </main>
+
+    <my-footer></my-footer>
+
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+
+</html>

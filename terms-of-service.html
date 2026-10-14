@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4361ee">
+
+    <title>Terms of Service | iIDEA</title>
+    <meta name="description" content="Terms of Service for iIDEA - India's game development institute.">
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/idea_logo_black_svg_1.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261015release1">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261015release1">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- perf: device-capability tier. Runs before any engine boots; read by
+         canvas engines (window.__PERF) and CSS (html.perf-lite). Safe no-op fallback. -->
+    <script>
+    (function () {
+        try {
+            var nav = navigator || {}, w = window;
+            var cores = nav.hardwareConcurrency || 4;
+            var mem   = nav.deviceMemory || 8;
+            var save  = !!(nav.connection && nav.connection.saveData);
+            var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var qa    = location.search.indexOf('perf=lite') > -1;
+            var full  = location.search.indexOf('perf=full') > -1;   // QA escape hatch
+            var sticky = false;
+            try { sticky = sessionStorage.getItem('iidea_perf_lite') === '1'; } catch (e) {}
+            var lite = !full && (qa || sticky || cores <= 4 || mem <= 4 || save || !!reduce);
+            w.__PERF = { lite: lite, tier: lite ? 0 : (cores >= 8 ? 2 : 1) };
+            document.documentElement.classList.toggle('perf-lite', lite);
+        } catch (e) { window.__PERF = { lite: false, tier: 1 }; }
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+    <script src="https://unpkg.com/@barba/core" defer></script>
+</head>
+<body class="game-mode" data-barba="wrapper">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <my-header></my-header>
+    <main id="main-content" data-barba="container" data-barba-namespace="legal">
+        <section class="legal-hero" style="padding: 160px 5% 100px; max-width: 900px; margin: 0 auto; min-height: 80vh;">
+            <span style="display:block; margin-bottom: 20px; font-family: 'Orbitron', sans-serif; letter-spacing: 2px; color: var(--accent-primary); font-size: 14px; font-weight: 700;">// LEGAL</span>
+            <h1 style="font-family: 'Orbitron', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; line-height: 1.1; margin-bottom: 40px; text-transform: uppercase;">Terms of Service</h1>
+            <div class="legal-content" style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; line-height: 1.6;">
+                <p style="opacity: 0.7; margin-bottom: 30px;">Last updated: March 2026</p>
+                <p>Welcome to iIDEA (International Institute of Design & Entertainment Arts). These Terms of Service govern your use of our website located at https://iidea.co.in and your relationship with iIDEA.</p>
+
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin: 40px 0 20px;">1. Terms</h2>
+                <p>By accessing this website, you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using or accessing this site.</p>
+
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin: 40px 0 20px;">2. Admission and Enrollment</h2>
+                <p>All applications submitted through iIDEA.edu are subject to review by our Admissions Committee. Submission of an application does not guarantee admission. iIDEA reserves the right to reject any application that fails to meet the institute's criteria or code of conduct.</p>
+
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin: 40px 0 20px;">3. Intellectual Property</h2>
+                <p>The materials contained in this website, including but not limited to course descriptions, multimedia assets, text, graphics, and logos, are protected by applicable copyright and trademark law. You may not modify or copy the materials without prior written consent from iIDEA.</p>
+
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin: 40px 0 20px;">4. User Behavior</h2>
+                <p>You agree not to use the website in a way that may impair its performance, corrupt the content, or otherwise reduce the overall functionality of the site. You also agree not to compromise the security of the website or attempt to gain access to secured areas or sensitive information.</p>
+
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin: 40px 0 20px;">5. Modifications & Revisions</h2>
+                <p>iIDEA may revise these terms of service for its website at any time without notice. By using this website, you are agreeing to be bound by the then-current version of these terms of service.</p>
+
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin: 40px 0 20px;">6. Contact Us</h2>
+                <p>If you have any questions regarding these Terms, please contact us at <a href="mailto:legal@iidea.info" style="color: var(--accent-primary); text-decoration: underline;">legal@iidea.info</a>.</p>
+            </div>
+        </section>
+    </main>
+    <my-footer></my-footer>
+
+    <script src="assets/js/homeCanvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/homeGame.js?v=20261015release1" defer></script>
+    <script src="assets/js/instrHero.js?v=20261015release1" defer></script>
+    <script src="assets/js/aboutPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/components.js?v=20261015release1" defer></script>
+    <script src="assets/js/nav-canvas.js?v=20261015release1" defer></script>
+    <script src="assets/js/cursor.js?v=20261015release1" defer></script>
+    <script src="assets/js/site.js?v=20261015release1" defer></script>
+    <script src="assets/js/admPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/popup.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaData.js?v=20261015release1" defer></script>
+    <script src="assets/js/mediaPage.js?v=20261015release1" defer></script>
+    <script src="assets/js/main.js?v=20261015release1" defer></script>
+</body>
+</html>
